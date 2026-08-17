@@ -1,0 +1,237 @@
+import React, { useState, useEffect } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faSpa, faLeaf, faPlayCircle } from '@fortawesome/free-solid-svg-icons';
+
+export default function Hero() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  
+  const heroImages = [
+    'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+    'https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+    'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+    'https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+    'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80'
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % heroImages.length);
+    }, 4000);
+    
+    return () => clearInterval(interval);
+  }, []);
+
+  const goToSlide = (index) => {
+    setCurrentIndex(index);
+  };
+
+  return (
+    <>
+      <style>{`
+        .hero-bg {
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          position: relative;
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: background-image 0.8s ease-in-out;
+        }
+        .hero-bg::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.5);
+          backdrop-filter: blur(2px);
+          z-index: 1;
+        }
+        .hero-bg > * {
+          position: relative;
+          z-index: 2;
+        }
+        .btn-outline-gold {
+          border: 1.5px solid #b8916a;
+          color: #f0e5d8;
+          transition: all 0.3s;
+          background: rgba(30, 25, 20, 0.5);
+          backdrop-filter: blur(6px);
+        }
+        .btn-outline-gold:hover {
+          background: #b8916a;
+          color: white;
+          border-color: #b8916a;
+        }
+        .btn-gold {
+          background: #b8916a;
+          color: white;
+          transition: all 0.3s;
+          border: 1.5px solid #b8916a;
+        }
+        .btn-gold:hover {
+          background: #a07451;
+          border-color: #a07451;
+          transform: translateY(-2px);
+          box-shadow: 0 12px 25px rgba(184, 145, 106, 0.4);
+        }
+        .hero-center-content {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          width: 100%;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 2rem 1.5rem;
+        }
+        .stats-container {
+          display: inline-flex;
+          gap: 2rem;
+          justify-content: center;
+          align-items: center;
+          background: rgba(20, 15, 10, 0.65);
+          backdrop-filter: blur(8px);
+          padding: 0.75rem 2rem;
+          border-radius: 2rem;
+          box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+          border: 1px solid rgba(255,255,255,0.2);
+        }
+        .stats-container span {
+          color: #f5ede2;
+        }
+        .stats-container .text-xs {
+          color: #d1c5b5;
+        }
+        .hero-title {
+          color: #ffffff;
+          text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+          text-align: center;
+        }
+        .hero-title span {
+          color: #c9a37a;
+        }
+        .hero-subtitle {
+          color: #f8f1e7;
+          background: rgba(0,0,0,0.4);
+          backdrop-filter: blur(6px);
+          padding: 0.6rem 1.5rem;
+          border-radius: 2rem;
+          display: inline-block;
+          text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+          text-align: center;
+          max-width: 600px;
+        }
+        .badge-hero {
+          background: rgba(255, 255, 255, 0.2);
+          backdrop-filter: blur(8px);
+          color: #fff;
+          border: 1px solid rgba(255,255,255,0.4);
+          display: inline-block;
+          text-align: center;
+        }
+        .hero-dots {
+          position: absolute;
+          bottom: 2rem;
+          left: 50%;
+          transform: translateX(-50%);
+          display: flex;
+          gap: 8px;
+          z-index: 3;
+          justify-content: center;
+          background: rgba(0,0,0,0.25);
+          padding: 6px 16px;
+          border-radius: 40px;
+          backdrop-filter: blur(6px);
+        }
+        .hero-dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: rgba(255,255,255,0.55);
+          border: 1.5px solid #b8916a;
+          cursor: pointer;
+          transition: all 0.3s;
+          flex-shrink: 0;
+        }
+        .hero-dot.active {
+          background: #b8916a;
+          width: 26px;
+          border-radius: 12px;
+          border-color: #f0e5d8;
+        }
+        .hero-dot:hover {
+          background: #b8916a;
+          transform: scale(1.1);
+        }
+        .font-display {
+          font-family: 'Montserrat', 'Manrope', sans-serif;
+          letter-spacing: -0.02em;
+        }
+        .text-gold {
+          color: #c9a37a;
+        }
+      `}</style>
+
+      <section 
+        className="hero-bg overflow-hidden"
+        style={{ backgroundImage: `url('${heroImages[currentIndex]}')` }}
+      >
+        <div className="hero-center-content">
+          <div className="badge-hero px-5 py-2 rounded-full text-xs font-semibold tracking-widest mb-6 shadow-sm">
+            <FontAwesomeIcon icon={faSpa} className="mr-2 text-[#c6a17b]" /> premium lash & beauty
+          </div>
+          
+          <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-7xl leading-[1.1] tracking-tight hero-title">
+            Where Health <br />
+            <span className="text-gold">& Beauty Meets</span>
+          </h1>
+          
+          <p className="mt-6 hero-subtitle text-base sm:text-lg leading-relaxed shadow-sm">
+            Experience the art of self-care with our curated treatments, 
+            crafted to rejuvenate your body and soul.
+          </p>
+          
+          <div className="mt-10 flex flex-wrap gap-5 justify-center">
+            <a href="#discover" className="btn-gold px-8 py-3.5 rounded-full text-sm font-medium shadow-lg shadow-[#b8916a]/40">
+              <FontAwesomeIcon icon={faLeaf} className="mr-2" />Discover
+            </a>
+            <a href="#story" className="btn-outline-gold px-8 py-3.5 rounded-full text-sm font-medium">
+              <FontAwesomeIcon icon={faPlayCircle} className="mr-2" />Our Story
+            </a>
+          </div>
+          
+          <div className="mt-12 stats-container">
+            <div>
+              <span className="block text-2xl font-bold font-display">12+</span>
+              <span className="text-xs uppercase tracking-wider">Treatments</span>
+            </div>
+            <div className="w-px h-8 bg-white/30"></div>
+            <div>
+              <span className="block text-2xl font-bold font-display">4.9</span>
+              <span className="text-xs uppercase tracking-wider">Rating</span>
+            </div>
+            <div className="w-px h-8 bg-white/30"></div>
+            <div>
+              <span className="block text-2xl font-bold font-display">4</span>
+              <span className="text-xs uppercase tracking-wider">Branches</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-dots">
+          {heroImages.map((_, index) => (
+            <span
+              key={index}
+              className={`hero-dot ${index === currentIndex ? 'active' : ''}`}
+              onClick={() => goToSlide(index)}
+            ></span>
+          ))}
+        </div>
+
+        <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-black/30 to-transparent pointer-events-none"></div>
+      </section>
+    </>
+  );
+}
