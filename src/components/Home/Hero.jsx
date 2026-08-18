@@ -172,6 +172,284 @@ export default function Hero() {
         .text-gold {
           color: #c9a37a;
         }
+
+        /* ===== RESPONSIVE STYLES ===== */
+        
+        /* Tablet (768px - 1024px) */
+        @media (max-width: 1024px) {
+          .hero-bg {
+            min-height: 90vh;
+          }
+          .hero-title {
+            font-size: 3.5rem !important;
+          }
+          .hero-subtitle {
+            font-size: 0.95rem !important;
+            max-width: 500px;
+            padding: 0.5rem 1.2rem;
+          }
+          .stats-container {
+            gap: 1.5rem;
+            padding: 0.65rem 1.5rem;
+          }
+          .stats-container .block {
+            font-size: 1.5rem !important;
+          }
+          .stats-container .text-xs {
+            font-size: 0.6rem !important;
+          }
+          .btn-gold, .btn-outline-gold {
+            padding: 0.7rem 2rem !important;
+            font-size: 0.85rem !important;
+          }
+          .badge-hero {
+            font-size: 0.65rem !important;
+            padding: 0.3rem 1.2rem !important;
+          }
+          .hero-center-content {
+            padding: 1.5rem 1.5rem;
+          }
+        }
+
+        /* Mobile Large (640px - 767px) */
+        @media (max-width: 767px) {
+          .hero-bg {
+            min-height: 85vh;
+          }
+          .hero-title {
+            font-size: 2.5rem !important;
+          }
+          .hero-title br {
+            display: none;
+          }
+          .hero-subtitle {
+            font-size: 0.85rem !important;
+            max-width: 400px;
+            padding: 0.4rem 1rem;
+            margin-top: 0.75rem !important;
+          }
+          .badge-hero {
+            font-size: 0.55rem !important;
+            padding: 0.25rem 1rem !important;
+            letter-spacing: 0.15em !important;
+            margin-bottom: 1rem !important;
+          }
+          .badge-hero svg {
+            font-size: 0.7rem !important;
+          }
+          .btn-gold, .btn-outline-gold {
+            padding: 0.6rem 1.5rem !important;
+            font-size: 0.8rem !important;
+          }
+          .btn-gold svg, .btn-outline-gold svg {
+            font-size: 0.8rem !important;
+          }
+          .hero-center-content {
+            padding: 1rem 1rem;
+          }
+          .stats-container {
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 1.5rem;
+            margin-top: 1.5rem !important;
+          }
+          .stats-container .block {
+            font-size: 1.2rem !important;
+          }
+          .stats-container .text-xs {
+            font-size: 0.5rem !important;
+            letter-spacing: 0.05em !important;
+          }
+          .stats-container .w-px {
+            height: 1.5rem !important;
+          }
+          .hero-dots {
+            bottom: 1.5rem;
+            padding: 4px 12px;
+            gap: 6px;
+          }
+          .hero-dot {
+            width: 8px;
+            height: 8px;
+          }
+          .hero-dot.active {
+            width: 20px;
+          }
+        }
+
+        /* Mobile Small (320px - 480px) */
+        @media (max-width: 480px) {
+          .hero-bg {
+            min-height: 80vh;
+          }
+          .hero-title {
+            font-size: 1.8rem !important;
+          }
+          .hero-subtitle {
+            font-size: 0.75rem !important;
+            max-width: 300px;
+            padding: 0.3rem 0.8rem;
+            margin-top: 0.5rem !important;
+          }
+          .badge-hero {
+            font-size: 0.45rem !important;
+            padding: 0.2rem 0.8rem !important;
+            letter-spacing: 0.12em !important;
+            margin-bottom: 0.75rem !important;
+          }
+          .badge-hero svg {
+            font-size: 0.6rem !important;
+            margin-right: 0.3rem !important;
+          }
+          .btn-gold, .btn-outline-gold {
+            padding: 0.5rem 1.2rem !important;
+            font-size: 0.7rem !important;
+            border-radius: 1.5rem !important;
+          }
+          .btn-gold svg, .btn-outline-gold svg {
+            font-size: 0.7rem !important;
+            margin-right: 0.3rem !important;
+          }
+          .hero-center-content {
+            padding: 0.75rem 0.75rem;
+          }
+          .stats-container {
+            gap: 0.75rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 1rem;
+            margin-top: 1rem !important;
+            flex-wrap: wrap;
+            justify-content: center;
+          }
+          .stats-container .block {
+            font-size: 1rem !important;
+          }
+          .stats-container .text-xs {
+            font-size: 0.4rem !important;
+          }
+          .stats-container .w-px {
+            height: 1.2rem !important;
+          }
+          .hero-dots {
+            bottom: 1rem;
+            padding: 4px 10px;
+            gap: 4px;
+          }
+          .hero-dot {
+            width: 6px;
+            height: 6px;
+            border-width: 1px;
+          }
+          .hero-dot.active {
+            width: 16px;
+            border-radius: 8px;
+          }
+          .mt-10 {
+            margin-top: 1.5rem !important;
+          }
+          .mt-12 {
+            margin-top: 1.25rem !important;
+          }
+          .gap-5 {
+            gap: 0.75rem !important;
+          }
+        }
+
+        /* Very Small Mobile (under 360px) */
+        @media (max-width: 359px) {
+          .hero-title {
+            font-size: 1.5rem !important;
+          }
+          .hero-subtitle {
+            font-size: 0.65rem !important;
+          }
+          .btn-gold, .btn-outline-gold {
+            padding: 0.4rem 0.8rem !important;
+            font-size: 0.6rem !important;
+          }
+          .stats-container .block {
+            font-size: 0.85rem !important;
+          }
+          .stats-container {
+            gap: 0.5rem;
+            padding: 0.3rem 0.5rem;
+          }
+          .hero-dot {
+            width: 5px;
+            height: 5px;
+          }
+          .hero-dot.active {
+            width: 14px;
+          }
+        }
+
+        /* Landscape Mode untuk Mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+          .hero-bg {
+            min-height: 100vh;
+          }
+          .hero-title {
+            font-size: 2rem !important;
+          }
+          .hero-subtitle {
+            font-size: 0.75rem !important;
+            padding: 0.3rem 0.8rem;
+          }
+          .badge-hero {
+            font-size: 0.5rem !important;
+            margin-bottom: 0.5rem !important;
+          }
+          .btn-gold, .btn-outline-gold {
+            padding: 0.4rem 1rem !important;
+            font-size: 0.7rem !important;
+          }
+          .stats-container {
+            padding: 0.4rem 1rem;
+            margin-top: 0.75rem !important;
+          }
+          .stats-container .block {
+            font-size: 1rem !important;
+          }
+          .hero-center-content {
+            padding: 0.5rem 1rem;
+          }
+          .mt-10 {
+            margin-top: 0.75rem !important;
+          }
+          .mt-12 {
+            margin-top: 0.75rem !important;
+          }
+          .mt-6 {
+            margin-top: 0.5rem !important;
+          }
+          .mb-6 {
+            margin-bottom: 0.5rem !important;
+          }
+          .hero-dots {
+            bottom: 0.75rem;
+            padding: 3px 10px;
+          }
+        }
+
+        /* Touch Device Optimization */
+        @media (hover: none) {
+          .btn-gold:hover, .btn-outline-gold:hover {
+            transform: none !important;
+          }
+          .hero-dot:hover {
+            transform: none !important;
+          }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+          .hero-bg {
+            transition: none !important;
+          }
+          .hero-dot {
+            transition: none !important;
+          }
+        }
       `}</style>
 
       <section 
@@ -226,6 +504,8 @@ export default function Hero() {
               key={index}
               className={`hero-dot ${index === currentIndex ? 'active' : ''}`}
               onClick={() => goToSlide(index)}
+              role="button"
+              aria-label={`Go to slide ${index + 1}`}
             ></span>
           ))}
         </div>

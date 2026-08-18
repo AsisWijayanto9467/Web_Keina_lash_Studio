@@ -15,6 +15,8 @@ function App() {
           </main>
 
           <Footer />
+
+          <WhatsAppButton />
       </Router>
     </>
   );

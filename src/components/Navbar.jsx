@@ -54,10 +54,8 @@ export default function Navbar() {
   }, []);
 
   const cabangData = [
-    { name: 'Keina · Menteng', phone: '+62 21 740 1289' },
-    { name: 'Keina · Senopati', phone: '+62 21 720 3456' },
-    { name: 'Keina · Bandung', phone: '+62 22 860 7890' },
-    { name: 'Keina · Surabaya', phone: '+62 31 567 4321' },
+    { name: 'Keina · Menteng', phone: '+62 21 740 1289', path: '/cabang/menteng' },
+    { name: 'Keina · Senopati', phone: '+62 21 720 3456', path: '/cabang/senopati' },
   ];
 
   const treatmentData = [
@@ -307,7 +305,7 @@ export default function Navbar() {
                     {cabangData.map((cabang, index) => (
                       <React.Fragment key={cabang.name}>
                         {index > 0 && <div className="dropdown-divider"></div>}
-                        <Link to="/cabang" className="dropdown-item">
+                        <Link to={cabang.path} className="dropdown-item">
                           <FontAwesomeIcon icon={faStoreAlt} /> {cabang.name}
                           <span className="branch-phone">
                             <FontAwesomeIcon icon={faPhoneAlt} className="mr-1" />{cabang.phone}
@@ -402,7 +400,7 @@ export default function Navbar() {
                   <div className="mobile-cabang-enter mt-2 ml-4 space-y-2 text-sm text-[#4a4a4a] bg-[#f7f7f7] rounded-lg p-3">
                     {cabangData.map((cabang, index) => (
                       <Link 
-                        to="/cabang" 
+                        to={cabang.path} 
                         key={cabang.name} 
                         className="flex items-center gap-2 py-1.5 px-2 rounded-md hover:bg-white transition-all duration-200"
                         style={{ animationDelay: `${index * 0.05}s` }}
