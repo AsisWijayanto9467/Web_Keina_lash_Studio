@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faSpa, 
@@ -11,62 +12,137 @@ import {
   faFeather,
   faWandMagicSparkles,
   faCrown,
-  faDroplet
+  faDroplet,
+  faClock,
+  faUser,
+  faThumbsUp
 } from '@fortawesome/free-solid-svg-icons';
 
-export default function EyelashTreatment() {
-  const eyelashServices = [
-    {
-      id: 1,
-      name: "Classic Lash Extension",
-      price: "Rp 350.000",
-      image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faEye
-    },
-    {
-      id: 2,
-      name: "Volume Lash Extension",
-      price: "Rp 500.000",
-      image: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faMagic
-    },
-    {
-      id: 4,
-      name: "Lash Lift & Tint",
-      price: "Rp 300.000",
-      image: "https://images.unsplash.com/photo-1522338436074-7da97006c9c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faWandMagicSparkles
-    },
-    {
-      id: 5,
-      name: "Lash Refill",
-      price: "Rp 180.000",
-      image: "https://images.unsplash.com/photo-1567604101272-92f9f1c9fea0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faHandSparkles
-    },
-    {
-      id: 6,
-      name: "Lash Removal",
-      price: "Rp 120.000",
-      image: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faDroplet
-    },
-    {
-      id: 7,
-      name: "Lash Extension Premium",
-      price: "Rp 750.000",
-      image: "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faCrown
-    },
-    {
-      id: 8,
-      name: "Lash & Brow Combo",
-      price: "Rp 450.000",
-      image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faFeather
-    }
-  ];
+// Export data untuk digunakan di ServiceDetail
+export const eyelashServices = [
+  {
+    id: 1,
+    type: 'eyelash',
+    name: "Classic Lash Extension",
+    price: "Rp 350.000",
+    image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faEye,
+    description: "Lash extension klasik dengan hasil natural dan elegan. Setiap bulu mata dipasang secara hati-hati untuk memberikan tampilan mata yang lebih segar dan menarik.",
+    duration: "60 - 90 menit",
+    therapist: "Lash artist profesional",
+    product: "Bulu mata premium berkualitas",
+    rating: 4.9,
+    totalReviews: 156,
+    salonName: "May May Salon"
+  },
+  {
+    id: 2,
+    type: 'eyelash',
+    name: "Volume Lash Extension",
+    price: "Rp 500.000",
+    image: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faMagic,
+    description: "Lash extension volume dengan tampilan yang lebih tebal dan dramatis. Menggunakan teknik fanning untuk hasil yang maksimal dan tahan lama.",
+    duration: "90 - 120 menit",
+    therapist: "Lash artist profesional",
+    product: "Bulu mata volume premium",
+    rating: 4.8,
+    totalReviews: 103,
+    salonName: "May May Salon"
+  },
+  {
+    id: 3,
+    type: 'eyelash',
+    name: "Mega Volume Lash",
+    price: "Rp 650.000",
+    image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faStar,
+    description: "Lash extension mega volume untuk tampilan bulu mata yang sangat penuh dan glamor. Menggunakan teknik khusus untuk hasil yang maksimal.",
+    duration: "120 - 150 menit",
+    therapist: "Lash artist senior",
+    product: "Bulu mata mega volume premium",
+    rating: 4.9,
+    totalReviews: 78,
+    salonName: "May May Salon"
+  },
+  {
+    id: 4,
+    type: 'eyelash',
+    name: "Lash Lift & Tint",
+    price: "Rp 300.000",
+    image: "https://images.unsplash.com/photo-1522338436074-7da97006c9c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faWandMagicSparkles,
+    description: "Perawatan lash lift dan tint untuk memberikan efek bulu mata yang lebih panjang, lentik, dan berwarna gelap tanpa perlu ekstensi.",
+    duration: "60 - 75 menit",
+    therapist: "Lash artist profesional",
+    product: "Produk lash lift premium",
+    rating: 4.7,
+    totalReviews: 92,
+    salonName: "May May Salon"
+  },
+  {
+    id: 5,
+    type: 'eyelash',
+    name: "Lash Refill",
+    price: "Rp 180.000",
+    image: "https://images.unsplash.com/photo-1567604101272-92f9f1c9fea0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faHandSparkles,
+    description: "Pengisian ulang lash extension untuk menjaga tampilan tetap sempurna. Dilakukan dengan hati-hati untuk hasil yang natural.",
+    duration: "45 - 60 menit",
+    therapist: "Lash artist profesional",
+    product: "Bulu mata premium",
+    rating: 4.8,
+    totalReviews: 134,
+    salonName: "May May Salon"
+  },
+  {
+    id: 6,
+    type: 'eyelash',
+    name: "Lash Removal",
+    price: "Rp 120.000",
+    image: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faDroplet,
+    description: "Pengangkatan lash extension dengan aman dan tanpa merusak bulu mata asli. Menggunakan produk khusus untuk hasil yang optimal.",
+    duration: "30 - 45 menit",
+    therapist: "Lash artist profesional",
+    product: "Lash remover premium",
+    rating: 4.6,
+    totalReviews: 67,
+    salonName: "May May Salon"
+  },
+  {
+    id: 7,
+    type: 'eyelash',
+    name: "Lash Extension Premium",
+    price: "Rp 750.000",
+    image: "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faCrown,
+    description: "Lash extension premium dengan bulu mata berkualitas tertinggi. Menggunakan bahan silk mink yang lembut dan tahan lama.",
+    duration: "90 - 120 menit",
+    therapist: "Lash artist senior",
+    product: "Bulu mata silk mink premium",
+    rating: 5.0,
+    totalReviews: 45,
+    salonName: "May May Salon"
+  },
+  {
+    id: 8,
+    type: 'eyelash',
+    name: "Lash & Brow Combo",
+    price: "Rp 450.000",
+    image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faFeather,
+    description: "Paket lengkap perawatan bulu mata dan alis. Termasuk lash extension dan brow shaping untuk tampilan yang sempurna.",
+    duration: "120 - 150 menit",
+    therapist: "Lash & brow artist",
+    product: "Produk premium lash & brow",
+    rating: 4.9,
+    totalReviews: 56,
+    salonName: "May May Salon"
+  }
+];
 
+export default function EyelashTreatment() {
   return (
     <>
       <style>{`
@@ -172,6 +248,7 @@ export default function EyelashTreatment() {
           border: none;
           background: transparent;
           cursor: pointer;
+          text-decoration: none;
         }
         
         .service-item:hover {
@@ -353,7 +430,11 @@ export default function EyelashTreatment() {
             {/* Grid Layanan - 4 per baris */}
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
               {eyelashServices.map((service) => (
-                <div key={service.id} className="service-item">
+                <Link 
+                  key={service.id} 
+                  to={`/treatment/detail/eyelash/${service.id}`}
+                  className="service-item"
+                >
                   {/* Gambar - No Border */}
                   <div className="service-image-wrapper">
                     <img 
@@ -369,7 +450,7 @@ export default function EyelashTreatment() {
                   
                   {/* Harga - Left */}
                   <p className="service-price">{service.price}</p>
-                </div>
+                </Link>
               ))}
             </div>
 

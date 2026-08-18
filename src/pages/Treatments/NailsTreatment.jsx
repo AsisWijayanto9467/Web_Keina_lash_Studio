@@ -10,69 +10,137 @@ import {
   faWater,
   faPalette,
   faGem,
-  faMagic
+  faMagic,
+  faClock,
+  faUser,
+  faThumbsUp
 } from '@fortawesome/free-solid-svg-icons';
 
-export default function NailTreatmentPage() {
-  const nailServices = [
-    {
-      id: 1,
-      name: "Manicure Classic",
-      price: "Rp 200.000",
-      image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faHandSparkles
-    },
-    {
-      id: 2,
-      name: "Pedicure Classic",
-      price: "Rp 200.000",
-      image: "https://images.unsplash.com/photo-1567604101272-92f9f1c9fea0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faWater
-    },
-    {
-      id: 3,
-      name: "Nail Art Design",
-      price: "Rp 250.000",
-      image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faPalette
-    },
-    {
-      id: 4,
-      name: "Gel Polish",
-      price: "Rp 180.000",
-      image: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faGem
-    },
-    {
-      id: 5,
-      name: "Acrylic Extension",
-      price: "Rp 350.000",
-      image: "https://images.unsplash.com/photo-1515805618949-5de7a0ada8da?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faMagic
-    },
-    {
-      id: 6,
-      name: "Spa Treatment",
-      price: "Rp 280.000",
-      image: "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faSpa
-    },
-    {
-      id: 7,
-      name: "Brow Bomber",
-      price: "Rp 780.000",
-      image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faStar
-    },
-    {
-      id: 8,
-      name: "DPL Hair Removal",
-      price: "From Rp 200.000",
-      image: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faLeaf
-    }
-  ];
+// Export data untuk digunakan di ServiceDetail
+export const nailServices = [
+  {
+    id: 1,
+    type: 'nails',
+    name: "Manicure Classic",
+    price: "Rp 200.000",
+    image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faHandSparkles,
+    description: "Perawatan kuku klasik yang mencakup pemotongan, pengamplasan, perawatan kutikula, dan aplikasi cat kuku dasar. Hasil rapi dan bersih untuk tampilan tangan yang elegan.",
+    duration: "45 - 60 menit",
+    therapist: "Terapis profesional berpengalaman",
+    product: "Produk premium & berkualitas",
+    rating: 4.8,
+    totalReviews: 95,
+    salonName: "May May Salon"
+  },
+  {
+    id: 2,
+    type: 'nails',
+    name: "Pedicure Classic",
+    price: "Rp 200.000",
+    image: "https://images.unsplash.com/photo-1567604101272-92f9f1c9fea0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faWater,
+    description: "Perawatan kaki menyeluruh dengan pijatan relaksasi, perawatan kutikula, dan aplikasi cat kuku. Memberikan sensasi segar dan nyaman pada kaki.",
+    duration: "50 - 70 menit",
+    therapist: "Terapis profesional berpengalaman",
+    product: "Produk premium & berkualitas",
+    rating: 4.7,
+    totalReviews: 82,
+    salonName: "May May Salon"
+  },
+  {
+    id: 3,
+    type: 'nails',
+    name: "Nail Art Design",
+    price: "Rp 250.000",
+    image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faPalette,
+    description: "Desain nail art custom sesuai keinginan Anda. Berbagai pilihan motif dan warna untuk tampilan kuku yang unik dan menarik.",
+    duration: "60 - 90 menit",
+    therapist: "Artis nail profesional",
+    product: "Cat kuku berkualitas tinggi",
+    rating: 4.9,
+    totalReviews: 67,
+    salonName: "May May Salon"
+  },
+  {
+    id: 4,
+    type: 'nails',
+    name: "Gel Polish",
+    price: "Rp 180.000",
+    image: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faGem,
+    description: "Aplikasi cat kuku gel tahan lama dengan hasil glossy dan kilau sempurna. Tahan hingga 3 minggu tanpa chipping.",
+    duration: "45 - 60 menit",
+    therapist: "Terapis profesional berpengalaman",
+    product: "Gel polish premium",
+    rating: 4.6,
+    totalReviews: 110,
+    salonName: "May May Salon"
+  },
+  {
+    id: 5,
+    type: 'nails',
+    name: "Acrylic Extension",
+    price: "Rp 350.000",
+    image: "https://images.unsplash.com/photo-1515805618949-5de7a0ada8da?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faMagic,
+    description: "Ekstensi kuku acrylic dengan bentuk natural dan tahan lama. Cocok untuk Anda yang menginginkan kuku panjang dengan bentuk sempurna.",
+    duration: "90 - 120 menit",
+    therapist: "Spesialis acrylic extension",
+    product: "Acrylic berkualitas tinggi",
+    rating: 4.9,
+    totalReviews: 54,
+    salonName: "May May Salon"
+  },
+  {
+    id: 6,
+    type: 'nails',
+    name: "Spa Treatment",
+    price: "Rp 280.000",
+    image: "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faSpa,
+    description: "Perawatan spa lengkap untuk tangan dan kaki dengan scrub, masker, dan pijatan relaksasi. Memberikan pengalaman perawatan yang menyeluruh.",
+    duration: "75 - 90 menit",
+    therapist: "Terapis spa profesional",
+    product: "Produk spa organik",
+    rating: 4.8,
+    totalReviews: 73,
+    salonName: "May May Salon"
+  },
+  {
+    id: 7,
+    type: 'nails',
+    name: "Brow Bomber",
+    price: "Rp 780.000",
+    image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faStar,
+    description: "Perawatan alis premium dengan teknik microblading atau shading. Memberikan bentuk alis yang natural dan sempurna sesuai dengan struktur wajah.",
+    duration: "90 - 120 menit",
+    therapist: "Spesialis brow artist",
+    product: "Pigmen berkualitas tinggi",
+    rating: 4.9,
+    totalReviews: 45,
+    salonName: "May May Salon"
+  },
+  {
+    id: 8,
+    type: 'nails',
+    name: "DPL Hair Removal",
+    price: "From Rp 200.000",
+    image: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faLeaf,
+    description: "Perawatan pengangkatan rambut dengan teknologi DPL (Dynamic Pulse Light) yang aman dan efektif. Hasil halus dan tahan lama.",
+    duration: "30 - 60 menit",
+    therapist: "Terapis profesional bersertifikasi",
+    product: "Teknologi DPL premium",
+    rating: 4.7,
+    totalReviews: 38,
+    salonName: "May May Salon"
+  }
+];
 
+export default function NailTreatmentPage() {
   return (
     <>
       <style>{`
@@ -178,6 +246,7 @@ export default function NailTreatmentPage() {
           border: none;
           background: transparent;
           cursor: pointer;
+          text-decoration: none;
         }
         
         .service-item:hover {
@@ -363,7 +432,11 @@ export default function NailTreatmentPage() {
             {/* Grid Layanan - 4 per baris */}
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
               {nailServices.map((service) => (
-                <div key={service.id} className="service-item">
+                <Link 
+                  key={service.id} 
+                  to={`/treatment/detail/nails/${service.id}`}
+                  className="service-item"
+                >
                   {/* Gambar - No Border */}
                   <div className="service-image-wrapper">
                     <img 
@@ -379,7 +452,7 @@ export default function NailTreatmentPage() {
                   
                   {/* Harga - Left */}
                   <p className="service-price">{service.price}</p>
-                </div>
+                </Link>
               ))}
             </div>
 

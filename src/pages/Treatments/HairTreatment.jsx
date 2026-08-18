@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faSpa, 
@@ -12,69 +13,137 @@ import {
   faWater,
   faWind,
   faFire,
-  faSnowflake
+  faSnowflake,
+  faClock,
+  faUser,
+  faThumbsUp
 } from '@fortawesome/free-solid-svg-icons';
 
-export default function HairTreatment() {
-  const hairServices = [
-    {
-      id: 1,
-      name: "Haircut & Styling",
-      price: "Rp 150.000",
-      image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faScissors
-    },
-    {
-      id: 2,
-      name: "Hair Coloring",
-      price: "Rp 350.000",
-      image: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faPalette
-    },
-    {
-      id: 3,
-      name: "Hair Treatment",
-      price: "Rp 250.000",
-      image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faWater
-    },
-    {
-      id: 4,
-      name: "Hair Spa",
-      price: "Rp 280.000",
-      image: "https://images.unsplash.com/photo-1522338436074-7da97006c9c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faSpa
-    },
-    {
-      id: 5,
-      name: "Hair Extensions",
-      price: "Rp 500.000",
-      image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faMagic
-    },
-    {
-      id: 6,
-      name: "Hair Smoothing",
-      price: "Rp 450.000",
-      image: "https://images.unsplash.com/photo-1567604101272-92f9f1c9fea0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faWind
-    },
-    {
-      id: 7,
-      name: "Hair Perm",
-      price: "Rp 400.000",
-      image: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faFire
-    },
-    {
-      id: 8,
-      name: "Scalp Treatment",
-      price: "Rp 220.000",
-      image: "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      icon: faSnowflake
-    }
-  ];
+// Export data untuk digunakan di ServiceDetail
+export const hairServices = [
+  {
+    id: 1,
+    type: 'hair',
+    name: "Haircut & Styling",
+    price: "Rp 150.000",
+    image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faScissors,
+    description: "Potongan rambut profesional dengan styling sesuai keinginan Anda. Dilakukan oleh hairstylist berpengalaman dengan hasil yang rapi dan stylish.",
+    duration: "30 - 60 menit",
+    therapist: "Hairstylist profesional",
+    product: "Produk perawatan rambut premium",
+    rating: 4.8,
+    totalReviews: 120,
+    salonName: "May May Salon"
+  },
+  {
+    id: 2,
+    type: 'hair',
+    name: "Hair Coloring",
+    price: "Rp 350.000",
+    image: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faPalette,
+    description: "Pewarnaan rambut dengan warna pilihan Anda. Menggunakan produk berkualitas tinggi yang aman dan tidak merusak rambut.",
+    duration: "90 - 150 menit",
+    therapist: "Colorist profesional",
+    product: "Cat rambut premium",
+    rating: 4.9,
+    totalReviews: 85,
+    salonName: "May May Salon"
+  },
+  {
+    id: 3,
+    type: 'hair',
+    name: "Hair Treatment",
+    price: "Rp 250.000",
+    image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faWater,
+    description: "Perawatan rambut intensif untuk mengembalikan kelembaban dan kesehatan rambut. Cocok untuk rambut rusak atau kering.",
+    duration: "45 - 75 menit",
+    therapist: "Terapis rambut profesional",
+    product: "Produk perawatan organik",
+    rating: 4.7,
+    totalReviews: 92,
+    salonName: "May May Salon"
+  },
+  {
+    id: 4,
+    type: 'hair',
+    name: "Hair Spa",
+    price: "Rp 280.000",
+    image: "https://images.unsplash.com/photo-1522338436074-7da97006c9c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faSpa,
+    description: "Perawatan spa rambut dengan pijatan kepala yang menenangkan dan masker rambut bergizi. Memberikan relaksasi dan kesehatan rambut secara menyeluruh.",
+    duration: "60 - 90 menit",
+    therapist: "Terapis spa profesional",
+    product: "Produk spa organik",
+    rating: 4.9,
+    totalReviews: 67,
+    salonName: "May May Salon"
+  },
+  {
+    id: 5,
+    type: 'hair',
+    name: "Hair Extensions",
+    price: "Rp 500.000",
+    image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faMagic,
+    description: "Ekstensi rambut dengan kualitas premium untuk tampilan rambut yang lebih panjang dan bervolume. Hasil natural dan tahan lama.",
+    duration: "90 - 150 menit",
+    therapist: "Spesialis ekstensi rambut",
+    product: "Rambut ekstensi berkualitas tinggi",
+    rating: 4.8,
+    totalReviews: 54,
+    salonName: "May May Salon"
+  },
+  {
+    id: 6,
+    type: 'hair',
+    name: "Hair Smoothing",
+    price: "Rp 450.000",
+    image: "https://images.unsplash.com/photo-1567604101272-92f9f1c9fea0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faWind,
+    description: "Perawatan smoothing untuk rambut yang lebih halus, lurus, dan mudah diatur. Mengurangi keriting dan memberikan kilau alami.",
+    duration: "90 - 120 menit",
+    therapist: "Terapis smoothing profesional",
+    product: "Produk smoothing premium",
+    rating: 4.7,
+    totalReviews: 73,
+    salonName: "May May Salon"
+  },
+  {
+    id: 7,
+    type: 'hair',
+    name: "Hair Perm",
+    price: "Rp 400.000",
+    image: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faFire,
+    description: "Perm rambut dengan teknik modern untuk menghasilkan ikal atau gelombang yang natural dan tahan lama. Cocok untuk berbagai jenis rambut.",
+    duration: "90 - 150 menit",
+    therapist: "Spesialis perm rambut",
+    product: "Produk perm berkualitas",
+    rating: 4.6,
+    totalReviews: 48,
+    salonName: "May May Salon"
+  },
+  {
+    id: 8,
+    type: 'hair',
+    name: "Scalp Treatment",
+    price: "Rp 220.000",
+    image: "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+    icon: faSnowflake,
+    description: "Perawatan kulit kepala untuk mengatasi masalah ketombe, rambut rontok, dan kesehatan folikel rambut. Memberikan nutrisi optimal untuk pertumbuhan rambut.",
+    duration: "45 - 60 menit",
+    therapist: "Terapis scalp profesional",
+    product: "Produk perawatan scalp premium",
+    rating: 4.8,
+    totalReviews: 62,
+    salonName: "May May Salon"
+  }
+];
 
+export default function HairTreatment() {
   return (
     <>
       <style>{`
@@ -180,6 +249,7 @@ export default function HairTreatment() {
           border: none;
           background: transparent;
           cursor: pointer;
+          text-decoration: none;
         }
         
         .service-item:hover {
@@ -223,6 +293,10 @@ export default function HairTreatment() {
           font-size: 0.9rem;
           color: #b8916a;
           text-align: left;
+        }
+        
+        .service-icon-badge {
+          display: none;
         }
         
         .section-header {
@@ -361,7 +435,11 @@ export default function HairTreatment() {
             {/* Grid Layanan - 4 per baris */}
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
               {hairServices.map((service) => (
-                <div key={service.id} className="service-item">
+                <Link 
+                  key={service.id} 
+                  to={`/treatment/detail/hair/${service.id}`}
+                  className="service-item"
+                >
                   {/* Gambar - No Border */}
                   <div className="service-image-wrapper">
                     <img 
@@ -377,7 +455,7 @@ export default function HairTreatment() {
                   
                   {/* Harga - Left */}
                   <p className="service-price">{service.price}</p>
-                </div>
+                </Link>
               ))}
             </div>
 
