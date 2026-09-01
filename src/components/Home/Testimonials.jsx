@@ -102,7 +102,7 @@ export default function Testimonials() {
       <FontAwesomeIcon 
         key={i} 
         icon={i < rating ? faStar : faStarRegular} 
-        className={i < rating ? 'text-[#b8916a]' : 'text-[#d6cbbc]'}
+        className={i < rating ? 'text-[#7c3aed]' : 'text-[#c9c4e0]'}
         style={{ fontSize: '0.875rem' }}
       />
     ));
@@ -112,7 +112,7 @@ export default function Testimonials() {
     <>
       <style>{`
         .testimonial-section {
-          background: linear-gradient(180deg, #faf8f6 0%, #ffffff 100%);
+          background: linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
         }
         .section-title {
           font-family: 'Montserrat', 'Manrope', sans-serif;
@@ -121,7 +121,7 @@ export default function Testimonials() {
           color: #2d2a24;
         }
         .gradient-text {
-          background: linear-gradient(135deg, #b8916a, #a07451);
+          background: linear-gradient(135deg, #7c3aed, #a855f7);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -137,8 +137,8 @@ export default function Testimonials() {
         }
         .testimonial-card:hover {
           transform: translateY(-6px);
-          box-shadow: 0 16px 40px rgba(184, 145, 106, 0.12);
-          border-color: #b8916a;
+          box-shadow: 0 16px 40px rgba(124, 58, 237, 0.15);
+          border-color: #7c3aed;
         }
         .testimonial-avatar {
           width: 56px;
@@ -149,11 +149,11 @@ export default function Testimonials() {
           transition: all 0.3s ease;
         }
         .testimonial-card:hover .testimonial-avatar {
-          border-color: #b8916a;
+          border-color: #7c3aed;
         }
         .testimonial-quote {
           font-size: 1.75rem;
-          color: #b8916a;
+          color: #7c3aed;
           opacity: 0.3;
           line-height: 1;
         }
@@ -176,8 +176,8 @@ export default function Testimonials() {
         .testimonial-service {
           display: inline-block;
           padding: 0.25rem 0.75rem;
-          background: rgba(184, 145, 106, 0.08);
-          color: #b8916a;
+          background: rgba(124, 58, 237, 0.08);
+          color: #7c3aed;
           font-size: 0.688rem;
           font-weight: 600;
           border-radius: 2rem;
@@ -199,18 +199,18 @@ export default function Testimonials() {
           box-shadow: 0 4px 12px rgba(0,0,0,0.04);
         }
         .nav-btn:hover {
-          background: #b8916a;
-          border-color: #b8916a;
+          background: linear-gradient(135deg, #7c3aed, #a855f7);
+          border-color: #7c3aed;
           color: white;
           transform: scale(1.05);
-          box-shadow: 0 8px 24px rgba(184, 145, 106, 0.25);
+          box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
         }
         .nav-btn:disabled {
           opacity: 0.3;
           cursor: not-allowed;
         }
         .view-all-btn {
-          color: #b8916a;
+          color: #7c3aed;
           font-weight: 500;
           font-size: 0.875rem;
           transition: all 0.3s ease;
@@ -220,7 +220,7 @@ export default function Testimonials() {
           position: relative;
         }
         .view-all-btn:hover {
-          color: #a07451;
+          color: #6d28d9;
           gap: 0.75rem;
         }
         .view-all-btn::after {
@@ -230,7 +230,7 @@ export default function Testimonials() {
           left: 0;
           width: 0;
           height: 2px;
-          background: #b8916a;
+          background: #7c3aed;
           transition: width 0.3s ease;
         }
         .view-all-btn:hover::after {
@@ -253,26 +253,26 @@ export default function Testimonials() {
           width: 10px;
           height: 10px;
           border-radius: 50%;
-          background: #d6cbbc;
+          background: #c9c4e0;
           cursor: pointer;
           transition: all 0.3s ease;
           border: none;
           padding: 0;
         }
         .dot.active {
-          background: #b8916a;
+          background: linear-gradient(135deg, #7c3aed, #a855f7);
           width: 28px;
           border-radius: 6px;
         }
         .dot:hover {
-          background: #b8916a;
+          background: #a855f7;
           transform: scale(1.1);
         }
         .quote-icon {
           position: absolute;
           opacity: 0.05;
           font-size: 6rem;
-          color: #b8916a;
+          color: #7c3aed;
           top: -1.5rem;
           right: -0.5rem;
           pointer-events: none;
@@ -322,12 +322,12 @@ export default function Testimonials() {
       <section className="testimonial-section py-16 md:py-20 lg:py-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8 md:mb-12">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8 md:mb-12" data-aos="fade-up">
             <div className="text-center sm:text-left">
               <div className="flex items-center gap-3 justify-center sm:justify-start mb-2">
-                <span className="w-8 h-0.5 bg-[#b8916a]"></span>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b8916a]">Testimonials</span>
-                <span className="w-8 h-0.5 bg-[#b8916a]"></span>
+                <span className="w-8 h-0.5 bg-[#7c3aed]"></span>
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7c3aed]">Testimonials</span>
+                <span className="w-8 h-0.5 bg-[#7c3aed]"></span>
               </div>
               <h2 className="section-title text-3xl sm:text-4xl lg:text-5xl">
                 What Our <span className="gradient-text">Clients Say</span>
@@ -361,8 +361,8 @@ export default function Testimonials() {
             {/* Cards */}
             <div className={`slide-container ${isAnimating ? 'sliding' : ''}`}>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                {getVisibleTestimonials().map((testimonial) => (
-                  <div key={testimonial.id} className="testimonial-card relative">
+                {getVisibleTestimonials().map((testimonial, idx) => (
+                  <div key={testimonial.id} className="testimonial-card relative" data-aos="fade-up" data-aos-delay={idx * 120}>
                     <div className="quote-icon">
                       <FontAwesomeIcon icon={faQuoteLeft} />
                     </div>
@@ -428,11 +428,11 @@ export default function Testimonials() {
           </div>
 
           {/* Decorative Divider */}
-          <div className="mt-12 md:mt-16 flex justify-center">
+          <div className="mt-12 md:mt-16 flex justify-center" data-aos="fade-up">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-px bg-gradient-to-r from-transparent to-[#b8916a]"></div>
-              <FontAwesomeIcon icon={faSpa} className="text-[#b8916a] text-sm opacity-50" />
-              <div className="w-16 h-px bg-gradient-to-l from-transparent to-[#b8916a]"></div>
+              <div className="w-16 h-px bg-gradient-to-r from-transparent to-[#7c3aed]"></div>
+              <FontAwesomeIcon icon={faSpa} className="text-[#7c3aed] text-sm opacity-50" />
+              <div className="w-16 h-px bg-gradient-to-l from-transparent to-[#7c3aed]"></div>
             </div>
           </div>
         </div>

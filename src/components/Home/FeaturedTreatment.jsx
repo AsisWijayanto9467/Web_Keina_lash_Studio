@@ -47,7 +47,7 @@ export default function FeaturedTreatment() {
     <>
       <style>{`
         .featured-section {
-          background: linear-gradient(180deg, #faf8f6 0%, #ffffff 100%);
+          background: linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
         }
         .section-title {
           font-family: 'Montserrat', 'Manrope', sans-serif;
@@ -56,13 +56,13 @@ export default function FeaturedTreatment() {
           color: #2d2d2d;
         }
         .gradient-text {
-          background: linear-gradient(135deg, #9e9e9e, #7a7a7a);
+          background: linear-gradient(135deg, #7c3aed, #a855f7);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
         }
         .view-all-btn {
-          color: #9e9e9e;
+          color: #7c3aed;
           font-weight: 500;
           font-size: 0.875rem;
           transition: all 0.3s ease;
@@ -72,7 +72,7 @@ export default function FeaturedTreatment() {
           position: relative;
         }
         .view-all-btn:hover {
-          color: #7a7a7a;
+          color: #6d28d9;
           gap: 0.75rem;
         }
         .view-all-btn::after {
@@ -82,7 +82,7 @@ export default function FeaturedTreatment() {
           left: 0;
           width: 0;
           height: 2px;
-          background: #9e9e9e;
+          background: #7c3aed;
           transition: width 0.3s ease;
         }
         .view-all-btn:hover::after {
@@ -100,8 +100,8 @@ export default function FeaturedTreatment() {
         }
         .treatment-card:hover {
           transform: translateY(-8px);
-          box-shadow: 0 20px 40px rgba(158, 158, 158, 0.15);
-          border-color: #9e9e9e;
+          box-shadow: 0 20px 40px rgba(124, 58, 237, 0.15);
+          border-color: #7c3aed;
         }
         .treatment-image-wrapper {
           position: relative;
@@ -185,10 +185,10 @@ export default function FeaturedTreatment() {
           opacity: 1;
         }
         .treatment-view-btn:hover {
-          background: #9e9e9e;
+          background: linear-gradient(135deg, #7c3aed, #a855f7);
           color: white;
           transform: translateY(-2px);
-          box-shadow: 0 8px 24px rgba(158, 158, 158, 0.3);
+          box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3);
         }
         .treatment-label {
           position: absolute;
@@ -220,7 +220,7 @@ export default function FeaturedTreatment() {
           text-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }
         .treatment-label-icon svg {
-          color: #b0b0b0;
+          color: #c4a5f7;
         }
         .treatment-gradient {
           position: absolute;
@@ -233,10 +233,10 @@ export default function FeaturedTreatment() {
           pointer-events: none;
         }
         .header-line {
-          background: #9e9e9e;
+          background: #7c3aed;
         }
         .header-text {
-          color: #9e9e9e;
+          color: #7c3aed;
         }
         @media (max-width: 1024px) {
           .treatment-name-overlay {
@@ -292,12 +292,12 @@ export default function FeaturedTreatment() {
       <section className="featured-section py-16 md:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8 md:mb-12">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8 md:mb-12" data-aos="fade-up">
             <div className="text-center sm:text-left">
               <div className="flex items-center gap-3 justify-center sm:justify-start mb-2">
-                <span className="w-8 h-0.5 bg-[#9e9e9e]"></span>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9e9e9e]">Our Services</span>
-                <span className="w-8 h-0.5 bg-[#9e9e9e]"></span>
+                <span className="w-8 h-0.5 bg-[#7c3aed]"></span>
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7c3aed]">Our Services</span>
+                <span className="w-8 h-0.5 bg-[#7c3aed]"></span>
               </div>
               <h2 className="section-title text-3xl sm:text-4xl lg:text-5xl">
                 Services <span className="gradient-text">List</span>
@@ -314,7 +314,7 @@ export default function FeaturedTreatment() {
           {/* Treatment Grid - Sharp corners (no rounded) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
             {treatments.map((treatment) => (
-              <div key={treatment.id} className="treatment-card">
+              <div key={treatment.id} className="treatment-card" data-aos="zoom-in-up" data-aos-delay={treatment.id * 100}>
                 <div className="treatment-image-wrapper">
                   <img 
                     src={treatment.image} 

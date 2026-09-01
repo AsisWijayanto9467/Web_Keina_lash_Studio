@@ -99,7 +99,7 @@ export default function GalleryPreview() {
     <>
       <style>{`
         .gallery-section {
-          background: linear-gradient(180deg, #ffffff 0%, #faf8f6 100%);
+          background: linear-gradient(180deg, #ffffff 0%, #faf8ff 100%);
         }
         .section-title {
           font-family: 'Montserrat', 'Manrope', sans-serif;
@@ -108,13 +108,13 @@ export default function GalleryPreview() {
           color: #2d2d2d;
         }
         .gradient-text {
-          background: linear-gradient(135deg, #9e9e9e, #7a7a7a);
+          background: linear-gradient(135deg, #7c3aed, #a855f7);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
         }
         .view-all-btn {
-          color: #9e9e9e;
+          color: #7c3aed;
           font-weight: 500;
           font-size: 0.875rem;
           transition: all 0.3s ease;
@@ -124,7 +124,7 @@ export default function GalleryPreview() {
           position: relative;
         }
         .view-all-btn:hover {
-          color: #7a7a7a;
+          color: #6d28d9;
           gap: 0.75rem;
         }
         .view-all-btn::after {
@@ -134,7 +134,7 @@ export default function GalleryPreview() {
           left: 0;
           width: 0;
           height: 2px;
-          background: #9e9e9e;
+          background: #7c3aed;
           transition: width 0.3s ease;
         }
         .view-all-btn:hover::after {
@@ -155,7 +155,7 @@ export default function GalleryPreview() {
           transition: all 0.3s ease;
         }
         .gallery-item:hover {
-          box-shadow: 0 12px 40px rgba(158, 158, 158, 0.15);
+          box-shadow: 0 12px 40px rgba(124, 58, 237, 0.15);
         }
         .gallery-item:nth-child(1) {
           grid-row: span 2;
@@ -207,8 +207,8 @@ export default function GalleryPreview() {
           margin-bottom: 0.75rem;
         }
         .gallery-item:hover .gallery-overlay-icon {
-          background: #9e9e9e;
-          border-color: #9e9e9e;
+          background: linear-gradient(135deg, #7c3aed, #a855f7);
+          border-color: #a855f7;
           transform: scale(1.1);
         }
         .gallery-overlay-title {
@@ -238,7 +238,7 @@ export default function GalleryPreview() {
           cursor: pointer;
         }
         .gallery-view-btn:hover {
-          background: #9e9e9e;
+          background: linear-gradient(135deg, #7c3aed, #a855f7);
           color: white;
           transform: translateY(-2px);
         }
@@ -369,15 +369,15 @@ export default function GalleryPreview() {
           opacity: 0.8;
         }
         .lightbox-thumb.active {
-          border-color: #9e9e9e;
+          border-color: #a855f7;
           opacity: 1;
         }
 
         .header-line {
-          background: #9e9e9e;
+          background: #7c3aed;
         }
         .header-text {
-          color: #9e9e9e;
+          color: #7c3aed;
         }
 
         @media (max-width: 1024px) {
@@ -429,12 +429,12 @@ export default function GalleryPreview() {
       <section className="gallery-section py-16 md:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8 md:mb-12">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8 md:mb-12" data-aos="fade-up">
             <div className="text-center sm:text-left">
               <div className="flex items-center gap-3 justify-center sm:justify-start mb-2">
-                <span className="w-8 h-0.5 bg-[#9e9e9e]"></span>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9e9e9e]">Our Gallery</span>
-                <span className="w-8 h-0.5 bg-[#9e9e9e]"></span>
+                <span className="w-8 h-0.5 bg-[#7c3aed]"></span>
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7c3aed]">Our Gallery</span>
+                <span className="w-8 h-0.5 bg-[#7c3aed]"></span>
               </div>
               <h2 className="section-title text-3xl sm:text-4xl lg:text-5xl">
                 Keina <span className="gradient-text">Lash Studio</span>
@@ -455,6 +455,8 @@ export default function GalleryPreview() {
                 key={image.id} 
                 className="gallery-item"
                 onClick={() => openLightbox(index)}
+                data-aos="zoom-in"
+                data-aos-delay={(index % 4) * 80}
               >
                 <img 
                   src={image.url} 

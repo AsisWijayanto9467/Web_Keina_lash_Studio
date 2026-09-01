@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -17,6 +17,8 @@ import {
   faUser,
   faThumbsUp
 } from '@fortawesome/free-solid-svg-icons';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 // Export data untuk digunakan di ServiceDetail
 export const eyelashServices = [
@@ -143,11 +145,20 @@ export const eyelashServices = [
 ];
 
 export default function EyelashTreatment() {
+  useEffect(() => {
+    AOS.init({
+      duration: 800,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 50
+    });
+  }, []);
+
   return (
     <>
       <style>{`
         .eyelash-treatment-page {
-          background: #ffffff;
+          background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 50%, #ede9fe 100%);
           min-height: 100vh;
         }
         
@@ -158,12 +169,12 @@ export default function EyelashTreatment() {
           color: #1a1510;
         }
         
-        .text-gold {
-          color: #c9a37a;
+        .text-purple {
+          color: #7c3aed;
         }
         
-        .text-gold-light {
-          color: #b8916a;
+        .text-purple-light {
+          color: #a855f7;
         }
         
         .hero-image-wrapper {
@@ -185,7 +196,7 @@ export default function EyelashTreatment() {
         .hero-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(135deg, rgba(26, 21, 16, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%);
+          background: rgba(0, 0, 0, 0.3);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -204,25 +215,25 @@ export default function EyelashTreatment() {
         }
         
         .hero-subtitle {
-          color: rgba(255,255,255,0.85);
+          color: rgba(255,255,255,0.9);
           font-size: 1rem;
           font-weight: 300;
           letter-spacing: 0.05em;
           margin-top: 0.5rem;
-          background: rgba(184, 145, 106, 0.15);
+          background: rgba(0, 0, 0, 0.2);
           padding: 0.4rem 1.5rem;
           border-radius: 2rem;
           backdrop-filter: blur(4px);
-          border: 1px solid rgba(184, 145, 106, 0.2);
+          border: 1px solid rgba(255, 255, 255, 0.2);
         }
         
         .hero-badge {
           display: inline-flex;
           align-items: center;
           gap: 0.5rem;
-          background: rgba(184, 145, 106, 0.12);
+          background: rgba(0, 0, 0, 0.2);
           backdrop-filter: blur(8px);
-          border: 1px solid rgba(184, 145, 106, 0.2);
+          border: 1px solid rgba(255, 255, 255, 0.2);
           padding: 0.4rem 1.2rem;
           border-radius: 2rem;
           color: #f5ede2;
@@ -234,10 +245,10 @@ export default function EyelashTreatment() {
         }
         
         .hero-badge svg {
-          color: #b8916a;
+          color: #c4b5fd;
         }
         
-        /* Service Item - Tanpa Card */
+        /* Service Item - Tanpa Card, Tanpa Border Radius */
         .service-item {
           display: flex;
           flex-direction: column;
@@ -249,6 +260,7 @@ export default function EyelashTreatment() {
           background: transparent;
           cursor: pointer;
           text-decoration: none;
+          position: relative;
         }
         
         .service-item:hover {
@@ -284,13 +296,18 @@ export default function EyelashTreatment() {
           margin-bottom: 0.15rem;
           letter-spacing: -0.01em;
           text-align: left;
+          transition: color 0.3s ease;
+        }
+        
+        .service-item:hover .service-name {
+          color: #7c3aed;
         }
         
         .service-price {
           font-family: 'Montserrat', 'Manrope', sans-serif;
           font-weight: 500;
           font-size: 0.9rem;
-          color: #b8916a;
+          color: #7c3aed;
           text-align: left;
         }
         
@@ -305,7 +322,7 @@ export default function EyelashTreatment() {
         .section-line {
           width: 40px;
           height: 2px;
-          background: #b8916a;
+          background: #7c3aed;
         }
         
         .section-label {
@@ -313,13 +330,13 @@ export default function EyelashTreatment() {
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.2em;
-          color: #b8916a;
+          color: #7c3aed;
         }
         
         .divider-line {
           width: 60px;
           height: 3px;
-          background: linear-gradient(90deg, #b8916a, #c9a37a);
+          background: linear-gradient(90deg, #7c3aed, #a855f7);
           margin: 0.5rem auto 1.5rem;
         }
         
@@ -386,7 +403,7 @@ export default function EyelashTreatment() {
       <div className="eyelash-treatment-page">
         {/* HERO SECTION - Gambar di Atas dengan Judul */}
         <section className="relative">
-          <div className="hero-image-wrapper">
+          <div className="hero-image-wrapper" data-aos="fade-in">
             <img 
               src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80"
               alt="Eyelash Treatment Services"
@@ -394,14 +411,14 @@ export default function EyelashTreatment() {
               loading="lazy"
             />
             <div className="hero-overlay">
-              <div className="hero-badge">
+              <div className="hero-badge" data-aos="fade-down" data-aos-delay="200">
                 <FontAwesomeIcon icon={faSpa} />
                 <span>Premium Lash & Beauty</span>
               </div>
-              <h1 className="hero-title">
-                Eyelash <span className="text-gold">Treatment</span>
+              <h1 className="hero-title" data-aos="fade-up" data-aos-delay="300">
+                Eyelash <span className="text-purple-light">Treatment</span>
               </h1>
-              <p className="hero-subtitle">
+              <p className="hero-subtitle" data-aos="fade-up" data-aos-delay="400">
                 Perawatan Bulu Mata Premium untuk Tampilan Sempurna
               </p>
             </div>
@@ -412,14 +429,14 @@ export default function EyelashTreatment() {
         <section className="py-16 md:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Section Header */}
-            <div className="text-center mb-12">
+            <div className="text-center mb-12" data-aos="fade-up">
               <div className="section-header">
                 <span className="section-line"></span>
                 <span className="section-label">Our Services</span>
                 <span className="section-line"></span>
               </div>
               <h2 className="page-title text-3xl sm:text-4xl">
-                Pilihan <span className="text-gold">Perawatan</span>
+                Pilihan <span className="text-purple">Perawatan</span>
               </h2>
               <div className="divider-line"></div>
               <p className="sub-text max-w-2xl mx-auto">
@@ -429,13 +446,16 @@ export default function EyelashTreatment() {
 
             {/* Grid Layanan - 4 per baris */}
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-              {eyelashServices.map((service) => (
+              {eyelashServices.map((service, index) => (
                 <Link 
                   key={service.id} 
                   to={`/treatment/detail/eyelash/${service.id}`}
                   className="service-item"
+                  data-aos="fade-up"
+                  data-aos-delay={index * 100}
+                  data-aos-duration="600"
                 >
-                  {/* Gambar - No Border */}
+                  {/* Gambar - No Border Radius */}
                   <div className="service-image-wrapper">
                     <img 
                       src={service.image}
@@ -455,11 +475,11 @@ export default function EyelashTreatment() {
             </div>
 
             {/* Decorative Divider */}
-            <div className="mt-12 md:mt-16 flex justify-center">
+            <div className="mt-12 md:mt-16 flex justify-center" data-aos="fade-up" data-aos-delay="300">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-px bg-gradient-to-r from-transparent to-[#b8916a]"></div>
-                <FontAwesomeIcon icon={faSpa} className="text-[#b8916a] text-sm opacity-50" />
-                <div className="w-16 h-px bg-gradient-to-l from-transparent to-[#b8916a]"></div>
+                <div className="w-16 h-px bg-gradient-to-r from-transparent to-[#7c3aed]"></div>
+                <FontAwesomeIcon icon={faSpa} className="text-[#7c3aed] text-sm opacity-50" />
+                <div className="w-16 h-px bg-gradient-to-l from-transparent to-[#7c3aed]"></div>
               </div>
             </div>
           </div>

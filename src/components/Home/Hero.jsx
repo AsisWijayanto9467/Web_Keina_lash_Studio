@@ -52,28 +52,28 @@ export default function Hero() {
           z-index: 2;
         }
         .btn-outline-gold {
-          border: 1.5px solid #b8916a;
-          color: #f0e5d8;
+          border: 1.5px solid #a855f7;
+          color: #f5eefe;
           transition: all 0.3s;
-          background: rgba(30, 25, 20, 0.5);
+          background: rgba(30, 25, 40, 0.5);
           backdrop-filter: blur(6px);
         }
         .btn-outline-gold:hover {
-          background: #b8916a;
+          background: #a855f7;
           color: white;
-          border-color: #b8916a;
+          border-color: #a855f7;
         }
         .btn-gold {
-          background: #b8916a;
+          background: linear-gradient(135deg, #7c3aed, #a855f7);
           color: white;
           transition: all 0.3s;
-          border: 1.5px solid #b8916a;
+          border: 1.5px solid #7c3aed;
         }
         .btn-gold:hover {
-          background: #a07451;
-          border-color: #a07451;
+          background: linear-gradient(135deg, #6d28d9, #9333ea);
+          border-color: #6d28d9;
           transform: translateY(-2px);
-          box-shadow: 0 12px 25px rgba(184, 145, 106, 0.4);
+          box-shadow: 0 12px 25px rgba(124, 58, 237, 0.4);
         }
         .hero-center-content {
           display: flex;
@@ -91,7 +91,7 @@ export default function Hero() {
           gap: 2rem;
           justify-content: center;
           align-items: center;
-          background: rgba(20, 15, 10, 0.65);
+          background: rgba(30, 25, 45, 0.65);
           backdrop-filter: blur(8px);
           padding: 0.75rem 2rem;
           border-radius: 2rem;
@@ -99,10 +99,10 @@ export default function Hero() {
           border: 1px solid rgba(255,255,255,0.2);
         }
         .stats-container span {
-          color: #f5ede2;
+          color: #f5eefe;
         }
         .stats-container .text-xs {
-          color: #d1c5b5;
+          color: #d8cbf5;
         }
         .hero-title {
           color: #ffffff;
@@ -110,10 +110,10 @@ export default function Hero() {
           text-align: center;
         }
         .hero-title span {
-          color: #c9a37a;
+          color: #c4a5f7;
         }
         .hero-subtitle {
-          color: #f8f1e7;
+          color: #f8f1ff;
           background: rgba(0,0,0,0.4);
           backdrop-filter: blur(6px);
           padding: 0.6rem 1.5rem;
@@ -150,19 +150,19 @@ export default function Hero() {
           height: 10px;
           border-radius: 50%;
           background: rgba(255,255,255,0.55);
-          border: 1.5px solid #b8916a;
+          border: 1.5px solid #a855f7;
           cursor: pointer;
           transition: all 0.3s;
           flex-shrink: 0;
         }
         .hero-dot.active {
-          background: #b8916a;
+          background: #a855f7;
           width: 26px;
           border-radius: 12px;
-          border-color: #f0e5d8;
+          border-color: #ede4fe;
         }
         .hero-dot:hover {
-          background: #b8916a;
+          background: #a855f7;
           transform: scale(1.1);
         }
         .font-display {
@@ -170,7 +170,7 @@ export default function Hero() {
           letter-spacing: -0.02em;
         }
         .text-gold {
-          color: #c9a37a;
+          color: #c4a5f7;
         }
 
         /* ===== RESPONSIVE STYLES ===== */
@@ -457,22 +457,22 @@ export default function Hero() {
         style={{ backgroundImage: `url('${heroImages[currentIndex]}')` }}
       >
         <div className="hero-center-content">
-          <div className="badge-hero px-5 py-2 rounded-full text-xs font-semibold tracking-widest mb-6 shadow-sm">
-            <FontAwesomeIcon icon={faSpa} className="mr-2 text-[#c6a17b]" /> premium lash & beauty
+          <div className="badge-hero px-5 py-2 rounded-full text-xs font-semibold tracking-widest mb-6 shadow-sm" data-aos="fade-down" data-aos-delay="100">
+            <FontAwesomeIcon icon={faSpa} className="mr-2 text-[#c4a5f7]" /> premium lash & beauty
           </div>
           
-          <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-7xl leading-[1.1] tracking-tight hero-title">
+          <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-7xl leading-[1.1] tracking-tight hero-title" data-aos="fade-up" data-aos-delay="250">
             Where Health <br />
             <span className="text-gold">& Beauty Meets</span>
           </h1>
           
-          <p className="mt-6 hero-subtitle text-base sm:text-lg leading-relaxed shadow-sm">
+          <p className="mt-6 hero-subtitle text-base sm:text-lg leading-relaxed shadow-sm" data-aos="fade-up" data-aos-delay="400">
             Experience the art of self-care with our curated treatments, 
             crafted to rejuvenate your body and soul.
           </p>
           
-          <div className="mt-10 flex flex-wrap gap-5 justify-center">
-            <a href="#discover" className="btn-gold px-8 py-3.5 rounded-full text-sm font-medium shadow-lg shadow-[#b8916a]/40">
+          <div className="mt-10 flex flex-wrap gap-5 justify-center" data-aos="fade-up" data-aos-delay="550">
+            <a href="#discover" className="btn-gold px-8 py-3.5 rounded-full text-sm font-medium shadow-lg shadow-[#7c3aed]/40">
               <FontAwesomeIcon icon={faLeaf} className="mr-2" />Discover
             </a>
             <a href="#story" className="btn-outline-gold px-8 py-3.5 rounded-full text-sm font-medium">
@@ -480,7 +480,7 @@ export default function Hero() {
             </a>
           </div>
           
-          <div className="mt-12 stats-container">
+          <div className="mt-12 stats-container" data-aos="zoom-in" data-aos-delay="700">
             <div>
               <span className="block text-2xl font-bold font-display">12+</span>
               <span className="text-xs uppercase tracking-wider">Treatments</span>

@@ -5,7 +5,6 @@ import {
   faChevronDown, 
   faStoreAlt, 
   faPhoneAlt, 
-  faCalendarCheck, 
   faBars, 
   faTimes,
   faCut,
@@ -76,6 +75,11 @@ export default function Navbar() {
           font-weight: 700;
           letter-spacing: -0.02em;
         }
+        .studio-font {
+          font-family: 'Montserrat', sans-serif;
+          font-weight: 600;
+          letter-spacing: 0.25em;
+        }
         .nav-link {
           position: relative;
           transition: color 0.2s;
@@ -88,26 +92,14 @@ export default function Navbar() {
           left: 0;
           width: 0;
           height: 2px;
-          background: #9e9e9e;
+          background: #7c3aed;
           transition: width 0.3s;
         }
         .nav-link:hover {
-          color: #2d2d2d;
+          color: #7c3aed;
         }
         .nav-link:hover::after {
           width: 100%;
-        }
-        .btn-gray {
-          background: #9e9e9e;
-          color: white;
-          transition: all 0.3s;
-          border: 1.5px solid #9e9e9e;
-        }
-        .btn-gray:hover {
-          background: #7a7a7a;
-          border-color: #7a7a7a;
-          transform: translateY(-2px);
-          box-shadow: 0 12px 25px rgba(158, 158, 158, 0.4);
         }
         .dropdown-menu {
           transition: all 0.2s ease-in-out;
@@ -122,23 +114,23 @@ export default function Navbar() {
           transition: all 0.2s ease;
         }
         .dropdown-item:hover {
-          background: #f5f5f5;
+          background: #f3efff;
           transform: translateX(4px);
-          color: #2d2d2d;
+          color: #7c3aed;
         }
         .dropdown-item svg {
           width: 1.25rem;
-          color: #9e9e9e;
+          color: #7c3aed;
           font-size: 0.9rem;
         }
         .dropdown-divider {
           height: 1px;
-          background: #e8e8e8;
+          background: #e8e0ff;
           margin: 0.2rem 1rem;
         }
         .branch-phone {
           font-size: 0.8rem;
-          color: #888888;
+          color: #8a7ab5;
           margin-left: auto;
           font-weight: 400;
         }
@@ -210,7 +202,7 @@ export default function Navbar() {
 
         /* Navbar scroll effect */
         .navbar-scrolled {
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          box-shadow: 0 4px 20px rgba(124, 58, 237, 0.12);
         }
 
         /* Hover effect for mobile menu items */
@@ -221,9 +213,9 @@ export default function Navbar() {
           color: #4a4a4a;
         }
         .mobile-link:hover {
-          background: #f5f5f5;
+          background: #f3efff;
           padding-left: 1rem;
-          color: #2d2d2d;
+          color: #7c3aed;
         }
 
         /* Smooth height transition for mobile menu */
@@ -249,17 +241,17 @@ export default function Navbar() {
         }
       `}</style>
 
-      <nav className={`bg-white/90 backdrop-blur-md shadow-sm border-b border-[#e8e8e8] sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'navbar-scrolled' : ''}`}>
+      <nav className={`bg-white/90 backdrop-blur-md shadow-sm border-b border-[#e8e0ff] sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'navbar-scrolled' : ''}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 md:h-20">
             
             {/* Brand / Logo */}
             <Link to="/" className="flex items-center gap-2 group">
-              <span className="brand-font text-2xl md:text-3xl text-[#2d2d2d] tracking-tight transition-colors group-hover:text-[#9e9e9e]">
+              <span className="brand-font text-2xl md:text-3xl text-[#2d2d2d] tracking-tight transition-colors group-hover:text-[#7c3aed]">
                 Keina Lash
               </span>
-              <span className="hidden sm:inline-block h-8 w-1 bg-[#9e9e9e] mx-1 rounded-full"></span>
-              <span className="hidden sm:inline-block text-xs uppercase tracking-[0.25em] text-[#888888] font-light">studio</span>
+              <span className="hidden sm:inline-block h-8 w-1 bg-gradient-to-b from-[#7c3aed] to-[#a855f7] mx-1 rounded-full"></span>
+              <span className="studio-font hidden sm:inline-block text-xs uppercase text-[#8a7ab5]">studio</span>
             </Link>
 
             {/* Desktop nav */}
@@ -272,11 +264,11 @@ export default function Navbar() {
                   onClick={() => setIsTreatmentDropdownOpen(!isTreatmentDropdownOpen)}
                   className="nav-link text-sm font-medium flex items-center gap-1.5 focus:outline-none"
                 >
-                  Treatment <FontAwesomeIcon icon={faChevronDown} className={`text-[10px] text-[#9e9e9e] icon-rotate ${isTreatmentDropdownOpen ? 'rotated' : ''}`} />
+                  Treatment <FontAwesomeIcon icon={faChevronDown} className={`text-[10px] text-[#7c3aed] icon-rotate ${isTreatmentDropdownOpen ? 'rotated' : ''}`} />
                 </button>
                 
                 {isTreatmentDropdownOpen && (
-                  <div className="dropdown-enter absolute top-[140%] left-1/2 transform -translate-x-1/2 bg-white min-w-[200px] rounded-[18px] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15)] py-2 z-50 backdrop-blur-md bg-white/95 border border-[#e0e0e0] treatment-dropdown">
+                  <div className="dropdown-enter absolute top-[140%] left-1/2 transform -translate-x-1/2 bg-white min-w-[200px] rounded-[18px] shadow-[0_20px_40px_-12px_rgba(124,58,237,0.15)] py-2 z-50 backdrop-blur-md bg-white/95 border border-[#e8e0ff] treatment-dropdown">
                     {treatmentData.map((treatment, index) => (
                       <React.Fragment key={treatment.name}>
                         {index > 0 && <div className="dropdown-divider"></div>}
@@ -297,11 +289,11 @@ export default function Navbar() {
                   onClick={() => setIsCabangDropdownOpen(!isCabangDropdownOpen)}
                   className="nav-link text-sm font-medium flex items-center gap-1.5 focus:outline-none"
                 >
-                  Cabang <FontAwesomeIcon icon={faChevronDown} className={`text-[10px] text-[#9e9e9e] icon-rotate ${isCabangDropdownOpen ? 'rotated' : ''}`} />
+                  Cabang <FontAwesomeIcon icon={faChevronDown} className={`text-[10px] text-[#7c3aed] icon-rotate ${isCabangDropdownOpen ? 'rotated' : ''}`} />
                 </button>
                 
                 {isCabangDropdownOpen && (
-                  <div className="dropdown-enter absolute top-[140%] left-1/2 transform -translate-x-1/2 bg-white min-w-[240px] rounded-[18px] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15)] py-2 z-50 backdrop-blur-md bg-white/95 border border-[#e0e0e0]">
+                  <div className="dropdown-enter absolute top-[140%] left-1/2 transform -translate-x-1/2 bg-white min-w-[240px] rounded-[18px] shadow-[0_20px_40px_-12px_rgba(124,58,237,0.15)] py-2 z-50 backdrop-blur-md bg-white/95 border border-[#e8e0ff]">
                     {cabangData.map((cabang, index) => (
                       <React.Fragment key={cabang.name}>
                         {index > 0 && <div className="dropdown-divider"></div>}
@@ -318,18 +310,11 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* right side: book now (desktop) */}
-            <div className="hidden md:flex items-center">
-              <Link to="/treatment" className="btn-gray text-sm font-medium px-5 py-2 rounded-full shadow-md">
-                <FontAwesomeIcon icon={faCalendarCheck} className="mr-2" />Book Now
-              </Link>
-            </div>
-
             {/* Mobile menu button */}
             <div className="md:hidden flex items-center gap-3">
               <button 
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-2xl text-[#4a4a4a] focus:outline-none p-2 hover:bg-gray-100 rounded-full transition-all duration-300"
+                className="text-2xl text-[#4a4a4a] focus:outline-none p-2 hover:bg-[#f3efff] rounded-full transition-all duration-300"
                 aria-label="Toggle menu"
               >
                 <FontAwesomeIcon 
@@ -343,7 +328,7 @@ export default function Navbar() {
 
         {/* Mobile nav with smooth animation */}
         <div className={`mobile-menu-container md:hidden ${isMobileMenuOpen ? 'open' : ''}`}>
-          <div className="mobile-menu-enter bg-white/95 backdrop-blur-sm border-t border-[#e8e8e8] px-4 pb-6 pt-2">
+          <div className="mobile-menu-enter bg-white/95 backdrop-blur-sm border-t border-[#e8e0ff] px-4 pb-6 pt-2">
             <div className="flex flex-col space-y-1 navbar-font text-[#4a4a4a]">
               <div className="mobile-menu-item">
                 <Link to="/" className="mobile-link nav-link py-2 text-sm font-medium block">Home</Link>
@@ -358,12 +343,12 @@ export default function Navbar() {
                   <span>Treatment</span>
                   <FontAwesomeIcon 
                     icon={faChevronDown} 
-                    className={`text-[10px] text-[#9e9e9e] icon-rotate ${isMobileTreatmentOpen ? 'rotated' : ''}`}
+                    className={`text-[10px] text-[#7c3aed] icon-rotate ${isMobileTreatmentOpen ? 'rotated' : ''}`}
                   />
                 </button>
                 
                 {isMobileTreatmentOpen && (
-                  <div className="mobile-cabang-enter mt-2 ml-4 space-y-2 text-sm text-[#4a4a4a] bg-[#f7f7f7] rounded-lg p-3">
+                  <div className="mobile-cabang-enter mt-2 ml-4 space-y-2 text-sm text-[#4a4a4a] bg-[#f3efff] rounded-lg p-3">
                     {treatmentData.map((treatment, index) => (
                       <Link 
                         to={treatment.path} 
@@ -371,7 +356,7 @@ export default function Navbar() {
                         className="flex items-center gap-2 py-1.5 px-2 rounded-md hover:bg-white transition-all duration-200"
                         style={{ animationDelay: `${index * 0.05}s` }}
                       >
-                        <FontAwesomeIcon icon={treatment.icon} className="w-4 text-[#9e9e9e]" /> 
+                        <FontAwesomeIcon icon={treatment.icon} className="w-4 text-[#7c3aed]" /> 
                         <span>{treatment.name}</span>
                       </Link>
                     ))}
@@ -392,12 +377,12 @@ export default function Navbar() {
                   <span>Cabang</span>
                   <FontAwesomeIcon 
                     icon={faChevronDown} 
-                    className={`text-[10px] text-[#9e9e9e] icon-rotate ${isMobileCabangOpen ? 'rotated' : ''}`}
+                    className={`text-[10px] text-[#7c3aed] icon-rotate ${isMobileCabangOpen ? 'rotated' : ''}`}
                   />
                 </button>
                 
                 {isMobileCabangOpen && (
-                  <div className="mobile-cabang-enter mt-2 ml-4 space-y-2 text-sm text-[#4a4a4a] bg-[#f7f7f7] rounded-lg p-3">
+                  <div className="mobile-cabang-enter mt-2 ml-4 space-y-2 text-sm text-[#4a4a4a] bg-[#f3efff] rounded-lg p-3">
                     {cabangData.map((cabang, index) => (
                       <Link 
                         to={cabang.path} 
@@ -405,22 +390,13 @@ export default function Navbar() {
                         className="flex items-center gap-2 py-1.5 px-2 rounded-md hover:bg-white transition-all duration-200"
                         style={{ animationDelay: `${index * 0.05}s` }}
                       >
-                        <FontAwesomeIcon icon={faStoreAlt} className="w-4 text-[#9e9e9e]" /> 
+                        <FontAwesomeIcon icon={faStoreAlt} className="w-4 text-[#7c3aed]" /> 
                         <span className="flex-1">{cabang.name}</span>
-                        <span className="text-xs text-[#888888]">{cabang.phone}</span>
+                        <span className="text-xs text-[#8a7ab5]">{cabang.phone}</span>
                       </Link>
                     ))}
                   </div>
                 )}
-              </div>
-              
-              <div className="mobile-menu-item pt-2">
-                <Link 
-                  to="/treatment" 
-                  className="btn-gray text-center text-sm font-medium px-4 py-3 rounded-full block hover:shadow-lg transition-all duration-300"
-                >
-                  <FontAwesomeIcon icon={faCalendarCheck} className="mr-2" />Book Now
-                </Link>
               </div>
             </div>
           </div>
