@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSpa, faLeaf, faPlayCircle } from '@fortawesome/free-solid-svg-icons';
+import { faSpa, faImages, faInfoCircle } from '@fortawesome/free-solid-svg-icons';
 
 export default function Hero() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -23,6 +23,18 @@ export default function Hero() {
 
   const goToSlide = (index) => {
     setCurrentIndex(index);
+  };
+
+  // Fungsi untuk smooth scroll
+  const scrollToSection = (e, sectionId) => {
+    e.preventDefault();
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
   };
 
   return (
@@ -472,27 +484,35 @@ export default function Hero() {
           </p>
           
           <div className="mt-10 flex flex-wrap gap-5 justify-center" data-aos="fade-up" data-aos-delay="550">
-            <a href="#discover" className="btn-gold px-8 py-3.5 rounded-full text-sm font-medium shadow-lg shadow-[#7c3aed]/40">
-              <FontAwesomeIcon icon={faLeaf} className="mr-2" />Discover
+            <a 
+              href="#about" 
+              onClick={(e) => scrollToSection(e, 'about')}
+              className="btn-gold px-8 py-3.5 rounded-full text-sm font-medium shadow-lg shadow-[#7c3aed]/40"
+            >
+              <FontAwesomeIcon icon={faInfoCircle} className="mr-2" />About Us
             </a>
-            <a href="#story" className="btn-outline-gold px-8 py-3.5 rounded-full text-sm font-medium">
-              <FontAwesomeIcon icon={faPlayCircle} className="mr-2" />Our Story
+            <a 
+              href="#gallery" 
+              onClick={(e) => scrollToSection(e, 'gallery')}
+              className="btn-outline-gold px-8 py-3.5 rounded-full text-sm font-medium"
+            >
+              <FontAwesomeIcon icon={faImages} className="mr-2" />Gallery
             </a>
           </div>
           
           <div className="mt-12 stats-container" data-aos="zoom-in" data-aos-delay="700">
             <div>
-              <span className="block text-2xl font-bold font-display">12+</span>
-              <span className="text-xs uppercase tracking-wider">Treatments</span>
+              <span className="block text-2xl font-bold font-display">56+</span>
+              <span className="text-xs uppercase tracking-wider">Services</span>
             </div>
             <div className="w-px h-8 bg-white/30"></div>
             <div>
-              <span className="block text-2xl font-bold font-display">4.9</span>
+              <span className="block text-2xl font-bold font-display">5.0</span>
               <span className="text-xs uppercase tracking-wider">Rating</span>
             </div>
             <div className="w-px h-8 bg-white/30"></div>
             <div>
-              <span className="block text-2xl font-bold font-display">4</span>
+              <span className="block text-2xl font-bold font-display">2</span>
               <span className="text-xs uppercase tracking-wider">Branches</span>
             </div>
           </div>

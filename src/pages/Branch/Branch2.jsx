@@ -30,16 +30,17 @@ import { faWhatsapp, faInstagram } from '@fortawesome/free-brands-svg-icons';
 
 export default function Branch2() {
   const branchData = {
-    name: "Anata Arcamanik",
-    address: "Jl. Golf Timur IV No. 20, Bandung",
-    phone: "0815 6073 3000",
-    hours: "08.00 - 20.30",
-    email: "arcamanik@keinalash.com",
-    instagram: "@anata_arcamanik",
-    whatsapp: "6281560733000",
-    mapLink: "https://goo.gl/maps/example2",
+    name: "KEINA LASH STUDIO",
+    description: "(Eyelash Extension Lalung & NAIL ART)",
+    address: "Perum palm garden, Jl. Lkr. Sel. Karanganyar No.B-09, Lalung, Karanganyar, Karanganyar Regency, Central Java 57731",
+    phone: "0858-6664-6829",
+    hours: "09.00 - 21.00",
+    email: "iyunyuni100@gmail.com",
+    instagram: "@keina.lash.studio",
+    whatsapp: "6285866646829",
+    mapLink: "https://maps.app.goo.gl/f9be9DbHpyzGJGzu5",
     image: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80",
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253839.21602907705!2d106.80138712384386!3d-6.229728480749608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3d9e1a87a5b%3A0x9a4f87f0edda8c1d!2sJakarta!5e0!3m2!1sen!2sid!4v1700000000000"
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3314.8488498595443!2d110.92593116868488!3d-7.606258426912444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a2300257401cf%3A0x3c2761594a8b7769!2sKukururu.kra!5e0!3m2!1sid!2sid!4v1788585323578!5m2!1sid!2sid"
   };
 
   // Kategori layanan
@@ -85,14 +86,18 @@ export default function Branch2() {
     <>
       <style>{`
         .branch-detail-page {
-          background: #ffffff;
+          background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 50%, #ede9fe 100%);
           min-height: 100vh;
+          display: flex;
+          flex-direction: column;
         }
         
         .branch-container {
           max-width: 100%;
           margin: 0 auto;
           padding: 0;
+          flex: 1;
+          width: 100%;
         }
         
         /* Hero Section - Full width */
@@ -113,12 +118,13 @@ export default function Branch2() {
           width: 100%;
           height: 100%;
           object-fit: cover;
+          display: block;
         }
         
         .branch-hero-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(135deg, rgba(26, 21, 16, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%);
+          background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.7) 100%);
           display: flex;
           flex-direction: column;
           padding: 2rem 3rem;
@@ -141,28 +147,29 @@ export default function Branch2() {
           align-items: center;
           gap: 0.5rem;
           font-size: 0.813rem;
-          color: rgba(255,255,255,0.7);
+          color: rgba(255,255,255,0.85);
           margin-bottom: 2rem;
           padding-top: 1rem;
         }
         
         .hero-breadcrumb a {
-          color: rgba(255,255,255,0.7);
+          color: rgba(255,255,255,0.85);
           text-decoration: none;
           transition: color 0.3s;
         }
         
         .hero-breadcrumb a:hover {
-          color: #b8916a;
+          color: #c4b5fd;
         }
         
         .hero-breadcrumb .current {
           color: #ffffff;
+          font-weight: 600;
         }
         
         .hero-breadcrumb .separator {
           font-size: 0.6rem;
-          color: rgba(255,255,255,0.3);
+          color: rgba(255,255,255,0.5);
         }
         
         /* Flex layout untuk konten utama - di bawah */
@@ -190,8 +197,19 @@ export default function Branch2() {
           font-size: 3.2rem;
           color: #ffffff;
           letter-spacing: -0.02em;
-          margin-bottom: 0.75rem;
-          text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+          margin-bottom: 0.5rem;
+          text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+          line-height: 1.1;
+        }
+        
+        .branch-description {
+          font-size: 0.9rem;
+          color: rgba(255,255,255,0.8);
+          margin-bottom: 1rem;
+          font-weight: 400;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          font-family: 'Montserrat', 'Manrope', sans-serif;
         }
         
         .branch-details-horizontal {
@@ -200,11 +218,11 @@ export default function Branch2() {
           flex-wrap: wrap;
           gap: 0.75rem 1rem;
           font-size: 0.938rem;
-          color: rgba(255,255,255,0.9);
+          color: rgba(255,255,255,0.95);
         }
         
         .branch-details-horizontal .divider {
-          color: rgba(255,255,255,0.3);
+          color: rgba(255,255,255,0.4);
           font-size: 1rem;
         }
         
@@ -215,7 +233,7 @@ export default function Branch2() {
         }
         
         .branch-details-horizontal .detail-item svg {
-          color: #b8916a;
+          color: #c4b5fd;
           font-size: 0.9rem;
         }
         
@@ -226,7 +244,7 @@ export default function Branch2() {
         }
         
         .btn-primary {
-          background: #b8916a;
+          background: #7c3aed;
           color: white;
           padding: 0.9rem 2.5rem;
           font-weight: 600;
@@ -236,7 +254,7 @@ export default function Branch2() {
           align-items: center;
           gap: 0.5rem;
           border: none;
-          box-shadow: 0 8px 25px rgba(184, 145, 106, 0.3);
+          box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
           letter-spacing: 0.05em;
           border-radius: 0;
           cursor: pointer;
@@ -244,9 +262,9 @@ export default function Branch2() {
         }
         
         .btn-primary:hover {
-          background: #a07451;
+          background: #6d28d9;
           transform: translateY(-2px);
-          box-shadow: 0 12px 35px rgba(184, 145, 106, 0.4);
+          box-shadow: 0 12px 35px rgba(124, 58, 237, 0.4);
           color: white;
         }
         
@@ -291,7 +309,7 @@ export default function Branch2() {
         .services-line {
           width: 40px;
           height: 2px;
-          background: #b8916a;
+          background: #7c3aed;
         }
         
         .services-label {
@@ -299,7 +317,7 @@ export default function Branch2() {
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.2em;
-          color: #b8916a;
+          color: #7c3aed;
         }
         
         .services-title {
@@ -307,11 +325,11 @@ export default function Branch2() {
           font-weight: 700;
           font-size: 1.8rem;
           color: #1a1510;
-          margin-bottom: 0.5rem;
+          margin-bottom: 2rem;
         }
         
-        .services-title .text-gold {
-          color: #b8916a;
+        .services-title .text-purple {
+          color: #7c3aed;
         }
         
         .services-grid {
@@ -321,14 +339,15 @@ export default function Branch2() {
         }
         
         .service-category {
-          background: #f8f6f3;
+          background: #faf5ff;
           padding: 1.5rem;
           transition: all 0.3s ease;
+          border: 1px solid #ede9fe;
         }
         
         .service-category:hover {
           transform: translateY(-4px);
-          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+          box-shadow: 0 8px 25px rgba(124, 58, 237, 0.1);
         }
         
         .category-header {
@@ -337,11 +356,11 @@ export default function Branch2() {
           gap: 0.75rem;
           margin-bottom: 0.75rem;
           padding-bottom: 0.5rem;
-          border-bottom: 2px solid #e8e0d8;
+          border-bottom: 2px solid #ede9fe;
         }
         
         .category-icon {
-          color: #b8916a;
+          color: #7c3aed;
           font-size: 1.1rem;
           width: 24px;
         }
@@ -364,20 +383,20 @@ export default function Branch2() {
           color: #555555;
           padding: 0.2rem 0.6rem;
           background: white;
-          border: 1px solid #e8e0d8;
+          border: 1px solid #ede9fe;
           transition: all 0.3s ease;
         }
         
         .service-tag:hover {
-          background: #b8916a;
+          background: #7c3aed;
           color: white;
-          border-color: #b8916a;
+          border-color: #7c3aed;
         }
         
         /* Maps Section - Full width */
         .maps-section {
           width: 100%;
-          padding: 0 0 4rem;
+          padding: 0 0 0;
         }
         
         .maps-container {
@@ -394,8 +413,8 @@ export default function Branch2() {
           margin-bottom: 1.5rem;
         }
         
-        .maps-title .text-gold {
-          color: #b8916a;
+        .maps-title .text-purple {
+          color: #7c3aed;
         }
         
         .branch-map-wrapper {
@@ -414,7 +433,8 @@ export default function Branch2() {
         
         /* Decorative Divider */
         .decorative-divider {
-          margin-top: 1rem;
+          margin-top: 4rem;
+          margin-bottom: 4rem;
           display: flex;
           justify-content: center;
           padding: 0 1.5rem;
@@ -440,129 +460,171 @@ export default function Branch2() {
         
         @media (max-width: 768px) {
           .branch-hero {
-            height: 440px;
+            height: 400px;
           }
           .branch-title {
-            font-size: 2.2rem;
+            font-size: 2rem;
+          }
+          .branch-description {
+            font-size: 0.7rem;
+            margin-bottom: 0.75rem;
           }
           .branch-hero-overlay {
-            padding: 1.5rem;
+            padding: 1.25rem;
           }
           .branch-hero-content {
-            padding: 0 0.5rem;
+            padding: 0 0.25rem;
           }
           .hero-main-content {
             flex-direction: column;
             align-items: flex-start;
+            gap: 1rem;
           }
           .hero-right {
             width: 100%;
           }
           .branch-actions {
-            flex-direction: column;
+            flex-direction: row;
             width: 100%;
+            gap: 0.5rem;
           }
           .branch-actions a {
-            width: 100%;
+            flex: 1;
+            padding: 0.7rem 1rem;
+            font-size: 0.75rem;
             justify-content: center;
           }
           .branch-details-horizontal {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             gap: 0.5rem;
           }
           .services-section {
-            padding: 3rem 1rem;
+            padding: 2.5rem 1rem;
           }
           .services-title {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
           }
           .services-grid {
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr;
+            gap: 1rem;
           }
           .service-category {
             padding: 1rem;
           }
           .hero-breadcrumb {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             margin-bottom: 1rem;
-          }
-          .maps-section {
-            padding: 0 0 3rem;
           }
           .maps-container {
             padding: 0 1rem;
           }
           .maps-title {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
           }
           .branch-map {
-            height: 300px;
+            height: 250px;
           }
           .decorative-divider {
+            margin-top: 3rem;
+            margin-bottom: 3rem;
             padding: 0 1rem;
           }
         }
         
         @media (max-width: 480px) {
           .branch-hero {
-            height: 380px;
+            height: 350px;
           }
           .branch-title {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+          }
+          .branch-description {
+            font-size: 0.6rem;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.5rem;
           }
           .branch-hero-overlay {
             padding: 1rem;
           }
+          .branch-hero-content {
+            padding: 0;
+          }
+          .hero-breadcrumb {
+            font-size: 0.65rem;
+            margin-bottom: 0.75rem;
+            padding-top: 0.5rem;
+          }
+          .hero-breadcrumb .separator {
+            font-size: 0.45rem;
+          }
+          .hero-main-content {
+            gap: 0.75rem;
+          }
           .branch-details-horizontal {
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             flex-direction: column;
             align-items: flex-start;
-            gap: 0.25rem;
+            gap: 0.35rem;
           }
           .branch-details-horizontal .divider {
             display: none;
           }
+          .branch-details-horizontal .detail-item {
+            gap: 0.35rem;
+          }
+          .branch-details-horizontal .detail-item svg {
+            font-size: 0.7rem;
+          }
           .branch-actions {
-            flex-direction: column;
+            flex-direction: row;
             width: 100%;
+            gap: 0.4rem;
           }
           .branch-actions a {
-            width: 100%;
-            justify-content: center;
+            flex: 1;
+            padding: 0.6rem 0.75rem;
+            font-size: 0.7rem;
+            gap: 0.35rem;
           }
           .btn-primary,
           .btn-outline {
-            padding: 0.7rem 1.5rem;
-            font-size: 0.813rem;
+            padding: 0.6rem 0.75rem;
+            font-size: 0.7rem;
           }
           .services-section {
             padding: 2rem 0.75rem;
           }
           .services-grid {
             grid-template-columns: 1fr;
+            gap: 0.875rem;
           }
           .service-category {
             padding: 0.875rem;
           }
-          .hero-breadcrumb {
+          .category-name {
+            font-size: 0.85rem;
+          }
+          .category-icon {
+            font-size: 0.9rem;
+            width: 20px;
+          }
+          .service-tag {
             font-size: 0.7rem;
-          }
-          .hero-breadcrumb .separator {
-            font-size: 0.5rem;
-          }
-          .maps-section {
-            padding: 0 0 2rem;
+            padding: 0.15rem 0.5rem;
           }
           .maps-container {
             padding: 0 0.75rem;
           }
           .maps-title {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
           }
           .branch-map {
-            height: 220px;
+            height: 200px;
           }
           .decorative-divider {
+            margin-top: 2.5rem;
+            margin-bottom: 2.5rem;
             padding: 0 0.75rem;
           }
         }
@@ -587,13 +649,15 @@ export default function Branch2() {
                     <span className="separator">
                       <FontAwesomeIcon icon={faChevronRight} />
                     </span>
-                    <span className="current">Anata Arcamanik</span>
+                    <span className="current">KEINA LASH STUDIO - LALUNG</span>
                   </div>
 
                   {/* Main Content - Flex Layout - di bagian bawah */}
                   <div className="hero-main-content">
                     <div className="hero-left">
                       <h1 className="branch-title">{branchData.name}</h1>
+                      
+                      <p className="branch-description">{branchData.description}</p>
                       
                       <div className="branch-details-horizontal">
                         <span className="detail-item">
@@ -646,7 +710,7 @@ export default function Branch2() {
               <span className="services-label">Our Services</span>
             </div>
             <h2 className="services-title">
-              Layanan di <span className="text-gold">{branchData.name}</span>
+              Layanan di <span className="text-purple">{branchData.name}</span>
             </h2>
 
             <div className="services-grid">
@@ -670,7 +734,7 @@ export default function Branch2() {
           <div className="maps-section">
             <div className="maps-container">
               <h2 className="maps-title">
-                Lokasi <span className="text-gold">{branchData.name}</span>
+                Lokasi <span className="text-purple">{branchData.name}</span>
               </h2>
 
               <div className="branch-map-wrapper">
@@ -689,9 +753,9 @@ export default function Branch2() {
           {/* Decorative Divider */}
           <div className="decorative-divider">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-px bg-gradient-to-r from-transparent to-[#b8916a]"></div>
-              <FontAwesomeIcon icon={faSpa} className="text-[#b8916a] text-sm opacity-50" />
-              <div className="w-16 h-px bg-gradient-to-l from-transparent to-[#b8916a]"></div>
+              <div className="w-16 h-px bg-gradient-to-r from-transparent to-[#7c3aed]"></div>
+              <FontAwesomeIcon icon={faSpa} className="text-[#7c3aed] text-sm opacity-50" />
+              <div className="w-16 h-px bg-gradient-to-l from-transparent to-[#7c3aed]"></div>
             </div>
           </div>
         </div>

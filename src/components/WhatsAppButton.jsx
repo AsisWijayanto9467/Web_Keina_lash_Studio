@@ -3,8 +3,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 
 export default function WhatsAppButton() {
-  const phoneNumber = "6281560390390"; // Ganti dengan nomor WhatsApp Anda
-  const message = "Halo, saya ingin bertanya tentang layanan di Keina Lash Studio";
+  const phoneNumber = "6285866646829"; // Nomor WhatsApp: 085866646829
+  const message = "Halo Keina Lash Studio, saya ingin bertanya tentang layanan yang tersedia. Terima kasih.";
 
   const handleClick = () => {
     const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
@@ -41,42 +41,8 @@ export default function WhatsAppButton() {
         
         .whatsapp-float svg {
           font-size: 32px;
-        }
-        
-        /* Tooltip */
-        .whatsapp-tooltip {
-          position: fixed;
-          bottom: 95px;
-          right: 28px;
-          z-index: 998;
-          background: #1a1510;
-          color: white;
-          padding: 0.6rem 1.2rem;
-          border-radius: 8px;
-          font-size: 0.8rem;
-          font-weight: 500;
-          opacity: 0;
-          transform: translateY(10px);
-          transition: all 0.3s ease;
-          pointer-events: none;
-          white-space: nowrap;
-          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-        }
-        
-        .whatsapp-tooltip::after {
-          content: '';
-          position: absolute;
-          bottom: -6px;
-          right: 24px;
-          width: 12px;
-          height: 12px;
-          background: #1a1510;
-          transform: rotate(45deg);
-        }
-        
-        .whatsapp-tooltip.show {
-          opacity: 1;
-          transform: translateY(0);
+          position: relative;
+          z-index: 2;
         }
         
         /* Pulse Animation */
@@ -88,6 +54,7 @@ export default function WhatsAppButton() {
           background: #25D366;
           opacity: 0.3;
           animation: pulse 2s ease-in-out infinite;
+          z-index: 1;
         }
         
         @keyframes pulse {
@@ -115,12 +82,6 @@ export default function WhatsAppButton() {
           .whatsapp-float svg {
             font-size: 28px;
           }
-          .whatsapp-tooltip {
-            right: 20px;
-            bottom: 80px;
-            font-size: 0.7rem;
-            padding: 0.4rem 1rem;
-          }
         }
         
         @media (max-width: 480px) {
@@ -133,15 +94,8 @@ export default function WhatsAppButton() {
           .whatsapp-float svg {
             font-size: 24px;
           }
-          .whatsapp-tooltip {
-            right: 16px;
-            bottom: 72px;
-            font-size: 0.65rem;
-            padding: 0.3rem 0.8rem;
-          }
         }
       `}</style>
-
 
       {/* WhatsApp Button */}
       <button 

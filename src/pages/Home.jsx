@@ -10,8 +10,12 @@ export default function Home() {
     <>
       <Hero />
       <FeaturedTreatment />
-      <AboutPreview />
-      <GalleryPreview />
+      <div id="about">
+        <AboutPreview />
+      </div>
+      <div id="gallery">
+        <GalleryPreview />
+      </div>
       <Testimonials />
     </>
   );

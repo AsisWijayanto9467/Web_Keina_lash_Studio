@@ -1,53 +1,88 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faChevronRight, 
+  faChevronLeft,
   faScissors, 
-  faPalette, 
-  faMagic, 
-  faSpa,
+  faEye,
   faArrowRight,
-  faEye
+  faPaintBrush,
+  faWind,
+  faTooth
 } from '@fortawesome/free-solid-svg-icons';
 
 export default function FeaturedTreatment() {
+  const scrollContainerRef = useRef(null);
+
   const treatments = [
     {
       id: 1,
-      name: 'Haircut',
+      name: 'Hair Treatment',
       icon: faScissors,
       image: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-      description: 'Expert styling & precision cuts for a fresh new look that suits your style perfectly.'
+      description: 'Expert styling & precision cuts for a fresh new look that suits your style perfectly.',
+      link: '/treatment/hair'
     },
     {
       id: 2,
-      name: 'Coloring',
-      icon: faPalette,
+      name: 'Eyelash Treatment',
+      icon: faEye,
       image: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-      description: 'Vibrant & long-lasting color solutions that enhance your natural beauty.'
+      description: 'Beautiful lashes with our premium eyelash extension and treatment services.',
+      link: '/treatment/eyelash'
     },
     {
       id: 3,
-      name: 'Perm & Texture',
-      icon: faMagic,
+      name: 'Nails Treatment',
+      icon: faPaintBrush,
       image: 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-      description: 'Beautiful waves & volume with our expert perm and texture treatments.'
+      description: 'Stunning nail art & manicure services for beautiful, healthy nails.',
+      link: '/treatment/nails'
     },
     {
       id: 4,
-      name: 'Hair Treatments',
-      icon: faSpa,
+      name: 'Dental Treatment',
+      icon: faTooth,
       image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-      description: 'Deep conditioning & repair treatments to restore your hair\'s health.'
+      description: 'Professional dental care & behel treatment for a perfect smile.',
+      link: '/treatment/dental'
+    },
+    {
+      id: 5,
+      name: 'Waxing Treatment',
+      icon: faWind,
+      image: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      description: 'Smooth & silky skin with our premium waxing treatment services.',
+      link: '/treatment/waxing'
     }
   ];
+
+  // Fungsi untuk scroll horizontal
+  const scrollLeft = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({
+        left: -300,
+        behavior: 'smooth'
+      });
+    }
+  };
+
+  const scrollRight = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({
+        left: 300,
+        behavior: 'smooth'
+      });
+    }
+  };
 
   return (
     <>
       <style>{`
         .featured-section {
           background: linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
+          overflow: hidden;
         }
         .section-title {
           font-family: 'Montserrat', 'Manrope', sans-serif;
@@ -70,6 +105,7 @@ export default function FeaturedTreatment() {
           align-items: center;
           gap: 0.5rem;
           position: relative;
+          text-decoration: none;
         }
         .view-all-btn:hover {
           color: #6d28d9;
@@ -88,7 +124,30 @@ export default function FeaturedTreatment() {
         .view-all-btn:hover::after {
           width: 100%;
         }
+        
+        /* Scroll Container */
+        .treatment-scroll-container {
+          display: flex;
+          gap: 1.5rem;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          -webkit-overflow-scrolling: touch;
+          scroll-behavior: smooth;
+          padding: 1rem 0.5rem;
+          cursor: grab;
+          scrollbar-width: none; /* Firefox */
+          -ms-overflow-style: none; /* IE and Edge */
+        }
+        .treatment-scroll-container::-webkit-scrollbar {
+          display: none; /* Chrome, Safari, Opera */
+        }
+        .treatment-scroll-container:active {
+          cursor: grabbing;
+        }
+        
         .treatment-card {
+          flex: 0 0 280px;
+          scroll-snap-align: start;
           background: white;
           overflow: hidden;
           box-shadow: 0 4px 20px rgba(0,0,0,0.06);
@@ -138,7 +197,7 @@ export default function FeaturedTreatment() {
         .treatment-name-overlay {
           font-family: 'Montserrat', 'Manrope', sans-serif;
           font-weight: 700;
-          font-size: 1.5rem;
+          font-size: 1.25rem;
           color: white;
           margin-bottom: 0.5rem;
           transform: translateY(20px);
@@ -149,9 +208,9 @@ export default function FeaturedTreatment() {
         }
         .treatment-description-overlay {
           color: rgba(255,255,255,0.85);
-          font-size: 0.875rem;
+          font-size: 0.813rem;
           line-height: 1.6;
-          max-width: 280px;
+          max-width: 220px;
           transform: translateY(20px);
           transition: transform 0.4s ease 0.05s;
           opacity: 0;
@@ -161,12 +220,12 @@ export default function FeaturedTreatment() {
           opacity: 1;
         }
         .treatment-view-btn {
-          margin-top: 1rem;
-          padding: 0.6rem 1.75rem;
+          margin-top: 0.75rem;
+          padding: 0.5rem 1.5rem;
           border-radius: 2rem;
           background: white;
           color: #2d2d2d;
-          font-size: 0.813rem;
+          font-size: 0.75rem;
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.05em;
@@ -179,6 +238,7 @@ export default function FeaturedTreatment() {
           transform: translateY(20px);
           transition: all 0.4s ease 0.1s;
           opacity: 0;
+          text-decoration: none;
         }
         .treatment-card:hover .treatment-view-btn {
           transform: translateY(0);
@@ -204,7 +264,7 @@ export default function FeaturedTreatment() {
         .treatment-label-name {
           font-family: 'Montserrat', 'Manrope', sans-serif;
           font-weight: 700;
-          font-size: 1.25rem;
+          font-size: 1.125rem;
           color: white;
           text-shadow: 0 2px 12px rgba(0,0,0,0.4);
           display: block;
@@ -214,7 +274,7 @@ export default function FeaturedTreatment() {
           align-items: center;
           gap: 0.5rem;
           color: rgba(255,255,255,0.8);
-          font-size: 0.75rem;
+          font-size: 0.688rem;
           text-transform: uppercase;
           letter-spacing: 0.05em;
           text-shadow: 0 2px 8px rgba(0,0,0,0.3);
@@ -232,49 +292,75 @@ export default function FeaturedTreatment() {
           z-index: 1;
           pointer-events: none;
         }
-        .header-line {
-          background: #7c3aed;
+        
+        /* Navigation Arrows */
+        .nav-arrows {
+          display: flex;
+          gap: 0.5rem;
+          align-items: center;
         }
-        .header-text {
+        .nav-arrow-btn {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          border: 1px solid #ede9fe;
+          background: white;
           color: #7c3aed;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          font-size: 0.875rem;
         }
-        @media (max-width: 1024px) {
-          .treatment-name-overlay {
-            font-size: 1.25rem;
-          }
-          .treatment-description-overlay {
-            font-size: 0.813rem;
-          }
+        .nav-arrow-btn:hover {
+          background: #7c3aed;
+          color: white;
+          border-color: #7c3aed;
+          transform: scale(1.05);
         }
+        
+        /* Swipe Indicator */
+        .swipe-indicator {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.5rem;
+          margin-top: 1rem;
+          color: #888888;
+          font-size: 0.75rem;
+        }
+        .swipe-indicator svg {
+          color: #7c3aed;
+          font-size: 0.875rem;
+        }
+        
         @media (max-width: 768px) {
           .treatment-card {
-            aspect-ratio: 3/4;
+            flex: 0 0 240px;
+          }
+          .nav-arrows {
+            display: none;
           }
           .treatment-name-overlay {
             font-size: 1.125rem;
           }
           .treatment-description-overlay {
             font-size: 0.75rem;
-            max-width: 220px;
-          }
-          .treatment-view-btn {
-            padding: 0.5rem 1.25rem;
-            font-size: 0.75rem;
-          }
-          .treatment-label-name {
-            font-size: 1.125rem;
+            max-width: 200px;
           }
         }
+        
         @media (max-width: 480px) {
           .treatment-card {
-            aspect-ratio: 4/5;
+            flex: 0 0 200px;
           }
           .treatment-name-overlay {
             font-size: 1rem;
           }
           .treatment-description-overlay {
             font-size: 0.688rem;
-            max-width: 180px;
+            max-width: 160px;
           }
           .treatment-view-btn {
             padding: 0.4rem 1rem;
@@ -284,7 +370,7 @@ export default function FeaturedTreatment() {
             font-size: 1rem;
           }
           .treatment-label-icon {
-            font-size: 0.688rem;
+            font-size: 0.625rem;
           }
         }
       `}</style>
@@ -303,18 +389,31 @@ export default function FeaturedTreatment() {
                 Services <span className="gradient-text">List</span>
               </h2>
             </div>
-            <Link 
-              to="/services" 
-              className="view-all-btn relative group"
-            >
-              View all <FontAwesomeIcon icon={faArrowRight} className="text-xs transition-transform group-hover:translate-x-1" />
-            </Link>
+            <div className="flex items-center gap-3">
+              {/* Navigation Arrows */}
+              <div className="nav-arrows">
+                <button className="nav-arrow-btn" onClick={scrollLeft} aria-label="Scroll Left">
+                  <FontAwesomeIcon icon={faChevronLeft} />
+                </button>
+                <button className="nav-arrow-btn" onClick={scrollRight} aria-label="Scroll Right">
+                  <FontAwesomeIcon icon={faChevronRight} />
+                </button>
+              </div>
+            </div>
           </div>
 
-          {/* Treatment Grid - Sharp corners (no rounded) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          {/* Treatment Scroll Container - Horizontal Scroll */}
+          <div 
+            ref={scrollContainerRef}
+            className="treatment-scroll-container"
+          >
             {treatments.map((treatment) => (
-              <div key={treatment.id} className="treatment-card" data-aos="zoom-in-up" data-aos-delay={treatment.id * 100}>
+              <div 
+                key={treatment.id} 
+                className="treatment-card"
+                data-aos="zoom-in-up" 
+                data-aos-delay={treatment.id * 100}
+              >
                 <div className="treatment-image-wrapper">
                   <img 
                     src={treatment.image} 
@@ -339,7 +438,7 @@ export default function FeaturedTreatment() {
                       {treatment.description}
                     </div>
                     <Link 
-                      to={`/treatment/${treatment.id}`} 
+                      to={treatment.link} 
                       className="treatment-view-btn"
                     >
                       <FontAwesomeIcon icon={faEye} /> View
@@ -350,6 +449,12 @@ export default function FeaturedTreatment() {
             ))}
           </div>
 
+          {/* Swipe Indicator */}
+          <div className="swipe-indicator">
+            <FontAwesomeIcon icon={faChevronLeft} />
+            <span>Geser kiri/kanan untuk lihat semua treatment</span>
+            <FontAwesomeIcon icon={faChevronRight} />
+          </div>
         </div>
       </section>
     </>

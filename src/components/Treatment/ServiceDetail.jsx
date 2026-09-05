@@ -43,14 +43,14 @@ export default function ServiceDetail() {
   // Jika service tidak ditemukan
   if (!service) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#faf5ff] via-[#f3e8ff] to-[#ede9fe]">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-[#1a1510]">
             Service Not Found
           </h2>
           <Link
             to="/"
-            className="text-[#b8916a] hover:underline mt-4 inline-block"
+            className="text-[#7c3aed] hover:underline mt-4 inline-block"
           >
             Back to Home
           </Link>
@@ -93,7 +93,7 @@ export default function ServiceDetail() {
           <FontAwesomeIcon
             key={i}
             icon={faStar}
-            className={i < rating ? "text-[#b8916a]" : "text-gray-300"}
+            className={i < rating ? "text-[#7c3aed]" : "text-gray-300"}
             size="sm"
           />
         ))}
@@ -105,14 +105,18 @@ export default function ServiceDetail() {
     <>
       <style>{`
         .service-detail-page {
-          background: #ffffff;
+          background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 50%, #ede9fe 100%);
           min-height: 100vh;
+          display: flex;
+          flex-direction: column;
         }
         
         .detail-container {
           max-width: 1200px;
           margin: 0 auto;
           padding: 2rem 1.5rem;
+          width: 100%;
+          flex: 1;
         }
         
         .back-button {
@@ -131,7 +135,7 @@ export default function ServiceDetail() {
         }
         
         .back-button:hover {
-          color: #b8916a;
+          color: #7c3aed;
           transform: translateX(-4px);
         }
         
@@ -141,18 +145,23 @@ export default function ServiceDetail() {
           gap: 3rem;
           margin-top: 1.5rem;
           margin-bottom: 2rem;
+          align-items: start;
         }
         
         .detail-image-wrapper {
           position: relative;
           overflow: hidden;
+          background: white;
+          box-shadow: 0 8px 30px rgba(124, 58, 237, 0.08);
+          width: 100%;
+          max-width: 100%;
         }
         
         .detail-image {
           width: 100%;
           height: 450px;
           object-fit: cover;
-          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+          display: block;
           transition: transform 0.5s ease;
         }
         
@@ -164,6 +173,8 @@ export default function ServiceDetail() {
           display: flex;
           flex-direction: column;
           gap: 0.5rem;
+          min-width: 0;
+          width: 100%;
         }
         
         .salon-name {
@@ -171,7 +182,7 @@ export default function ServiceDetail() {
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.15em;
-          color: #b8916a;
+          color: #7c3aed;
           margin-bottom: 0.25rem;
         }
         
@@ -182,13 +193,14 @@ export default function ServiceDetail() {
           color: #1a1510;
           margin-bottom: 0.25rem;
           letter-spacing: -0.02em;
+          word-wrap: break-word;
         }
         
         .detail-price {
           font-family: 'Montserrat', 'Manrope', sans-serif;
           font-weight: 600;
           font-size: 1.5rem;
-          color: #b8916a;
+          color: #7c3aed;
           margin-bottom: 0.5rem;
         }
         
@@ -201,14 +213,15 @@ export default function ServiceDetail() {
         .detail-divider {
           width: 60px;
           height: 3px;
-          background: linear-gradient(90deg, #b8916a, #c9a37a);
+          background: linear-gradient(90deg, #7c3aed, #a855f7);
           margin: 0.5rem 0 1rem;
         }
         
         /* Tab Styles */
         .tabs-container {
           margin-top: 0.5rem;
-          border-bottom: 1px solid #f0f0f0;
+          border-bottom: 1px solid #ede9fe;
+          width: 100%;
         }
         
         .tabs-header {
@@ -236,7 +249,7 @@ export default function ServiceDetail() {
           left: 0;
           width: 100%;
           height: 2px;
-          background: #b8916a;
+          background: #7c3aed;
           transform: scaleX(0);
           transition: transform 0.3s ease;
         }
@@ -256,11 +269,13 @@ export default function ServiceDetail() {
         
         .tab-content {
           padding: 1.5rem 0;
+          width: 100%;
         }
         
         .tab-pane {
           display: none;
           animation: fadeIn 0.3s ease;
+          width: 100%;
         }
         
         .tab-pane.active {
@@ -282,11 +297,13 @@ export default function ServiceDetail() {
           color: #666666;
           font-size: 1rem;
           line-height: 1.8;
+          word-wrap: break-word;
         }
         
         .review-item {
           padding: 1rem 0;
-          border-bottom: 1px solid #f5f5f5;
+          border-bottom: 1px solid #ede9fe;
+          width: 100%;
         }
         
         .review-item:last-child {
@@ -299,6 +316,8 @@ export default function ServiceDetail() {
           align-items: center;
           justify-content: space-between;
           margin-bottom: 0.25rem;
+          flex-wrap: wrap;
+          gap: 0.5rem;
         }
         
         .review-name {
@@ -317,10 +336,11 @@ export default function ServiceDetail() {
           font-size: 0.875rem;
           line-height: 1.6;
           margin-top: 0.25rem;
+          word-wrap: break-word;
         }
         
         .review-quote {
-          color: #b8916a;
+          color: #7c3aed;
           font-size: 0.875rem;
           opacity: 0.5;
           margin-right: 0.25rem;
@@ -338,15 +358,26 @@ export default function ServiceDetail() {
           display: flex;
           align-items: center;
           gap: 0.75rem;
-          padding: 0.5rem 0;
           color: #555555;
           font-size: 0.875rem;
+          background: white;
+          border: 1px solid #ede9fe;
+          padding: 0.75rem 1rem;
+          transition: all 0.3s ease;
+          width: 100%;
+          box-sizing: border-box;
+        }
+        
+        .info-row:hover {
+          border-color: #c4b5fd;
+          box-shadow: 0 4px 15px rgba(124, 58, 237, 0.08);
         }
         
         .info-row svg {
-          color: #b8916a;
+          color: #7c3aed;
           font-size: 1rem;
           width: 20px;
+          flex-shrink: 0;
         }
         
         @media (max-width: 1024px) {
@@ -430,7 +461,7 @@ export default function ServiceDetail() {
             <div className="detail-content">
               <p className="salon-name">
                 <FontAwesomeIcon icon={faSpa} className="mr-2" />
-                {service.salonName || "May May Salon"}
+                Keina Lash Studio
               </p>
 
               <h1 className="detail-title">{service.name}</h1>

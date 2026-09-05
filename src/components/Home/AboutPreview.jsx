@@ -318,15 +318,6 @@ export default function AboutPreview() {
                 Keina Lash Studio siap memberikan layanan terbaik untuk mendukung kecantikan 
                 dan kepercayaan diri Anda.
               </p>
-
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link to="/about" className="learn-more-btn">
-                  <FontAwesomeIcon icon={faLeaf} /> Selengkapnya
-                </Link>
-                <Link to="/treatment" className="inline-flex items-center gap-2 text-sm font-medium text-[#888888] hover:text-[#7c3aed] transition px-4 py-2 border border-[#e0e0e0] hover:border-[#7c3aed]">
-                  <FontAwesomeIcon icon={faScissors} className="text-[#7c3aed]" /> Lihat Layanan
-                </Link>
-              </div>
             </div>
 
             {/* Image - Right with sharp corners */}

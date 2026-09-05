@@ -336,12 +336,6 @@ export default function Testimonials() {
                 Real stories from our valued clients about their experience at Keina Lash Studio.
               </p>
             </div>
-            <Link 
-              to="/testimonials" 
-              className="view-all-btn relative group"
-            >
-              View all <FontAwesomeIcon icon={faArrowRight} className="text-xs transition-transform group-hover:translate-x-1" />
-            </Link>
           </div>
 
           {/* Testimonials Carousel */}

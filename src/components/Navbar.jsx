@@ -9,7 +9,10 @@ import {
   faTimes,
   faCut,
   faEye,
-  faPaintBrush
+  faPaintBrush,
+  faTooth,
+  faHandSparkles,
+  faWind
 } from '@fortawesome/free-solid-svg-icons';
 
 export default function Navbar() {
@@ -53,14 +56,16 @@ export default function Navbar() {
   }, []);
 
   const cabangData = [
-    { name: 'Keina · Menteng', phone: '+62 21 740 1289', path: '/cabang/menteng' },
-    { name: 'Keina · Senopati', phone: '+62 21 720 3456', path: '/cabang/senopati' },
+    { name: 'Keina · Karanganyar', phone: '0858-6664-6829', path: '/cabang/karanganyar' },
+    { name: 'Keina · Lalung', phone: '0858-4801-2070', path: '/cabang/lalung' },
   ];
 
   const treatmentData = [
-    { name: 'Hair', icon: faCut, path: '/treatment/hair' },
-    { name: 'Eyelash', icon: faEye, path: '/treatment/eyelash' },
-    { name: 'Nails Art', icon: faPaintBrush, path: '/treatment/nails' },
+    { name: 'Hair Treatment', icon: faCut, path: '/treatment/hair' },
+    { name: 'Eyelash Treatment', icon: faEye, path: '/treatment/eyelash' },
+    { name: 'Nails Treatment', icon: faPaintBrush, path: '/treatment/nails' },
+    { name: 'Dental & Behel Treatment', icon: faTooth, path: '/treatment/dental' },
+    { name: 'Waxing Treatment', icon: faWind, path: '/treatment/waxing' },
   ];
 
   return (
@@ -133,6 +138,25 @@ export default function Navbar() {
           color: #8a7ab5;
           margin-left: auto;
           font-weight: 400;
+        }
+
+        /* Brand logo - Ukuran diperbesar dan tanpa background */
+        .brand-logo {
+          width: 48px;
+          height: 48px;
+          object-fit: contain;
+          transition: transform 0.3s ease;
+          filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+        .brand-logo:hover {
+          transform: scale(1.05);
+        }
+        
+        @media (min-width: 768px) {
+          .brand-logo {
+            width: 56px;
+            height: 56px;
+          }
         }
 
         /* Mobile menu animations */
@@ -225,12 +249,12 @@ export default function Navbar() {
           transition: max-height 0.3s ease-in-out;
         }
         .mobile-menu-container.open {
-          max-height: 600px;
+          max-height: 800px;
         }
 
         /* Treatment dropdown styles */
         .treatment-dropdown {
-          min-width: 200px;
+          min-width: 240px;
         }
         .treatment-dropdown .dropdown-item {
           padding: 0.6rem 1.5rem;
@@ -246,12 +270,20 @@ export default function Navbar() {
           <div className="flex justify-between items-center h-16 md:h-20">
             
             {/* Brand / Logo */}
-            <Link to="/" className="flex items-center gap-2 group">
-              <span className="brand-font text-2xl md:text-3xl text-[#2d2d2d] tracking-tight transition-colors group-hover:text-[#7c3aed]">
-                Keina Lash
-              </span>
-              <span className="hidden sm:inline-block h-8 w-1 bg-gradient-to-b from-[#7c3aed] to-[#a855f7] mx-1 rounded-full"></span>
-              <span className="studio-font hidden sm:inline-block text-xs uppercase text-[#8a7ab5]">studio</span>
+            <Link to="/" className="flex items-center gap-3 group">
+              <img 
+                src="/images/logo/logo.png" 
+                alt="Keina Lash Studio Logo" 
+                className="brand-logo"
+                loading="lazy"
+              />
+              <div className="flex items-center gap-2">
+                <span className="brand-font text-xl md:text-2xl lg:text-3xl text-[#2d2d2d] tracking-tight transition-colors group-hover:text-[#7c3aed]">
+                  Keina Lash
+                </span>
+                <span className="hidden sm:inline-block h-8 w-1 bg-gradient-to-b from-[#7c3aed] to-[#a855f7] mx-1 rounded-full"></span>
+                <span className="studio-font hidden sm:inline-block text-xs uppercase text-[#8a7ab5]">studio</span>
+              </div>
             </Link>
 
             {/* Desktop nav */}
@@ -268,7 +300,7 @@ export default function Navbar() {
                 </button>
                 
                 {isTreatmentDropdownOpen && (
-                  <div className="dropdown-enter absolute top-[140%] left-1/2 transform -translate-x-1/2 bg-white min-w-[200px] rounded-[18px] shadow-[0_20px_40px_-12px_rgba(124,58,237,0.15)] py-2 z-50 backdrop-blur-md bg-white/95 border border-[#e8e0ff] treatment-dropdown">
+                  <div className="dropdown-enter absolute top-[140%] left-1/2 transform -translate-x-1/2 bg-white min-w-[240px] rounded-[18px] shadow-[0_20px_40px_-12px_rgba(124,58,237,0.15)] py-2 z-50 backdrop-blur-md bg-white/95 border border-[#e8e0ff] treatment-dropdown">
                     {treatmentData.map((treatment, index) => (
                       <React.Fragment key={treatment.name}>
                         {index > 0 && <div className="dropdown-divider"></div>}
@@ -293,7 +325,7 @@ export default function Navbar() {
                 </button>
                 
                 {isCabangDropdownOpen && (
-                  <div className="dropdown-enter absolute top-[140%] left-1/2 transform -translate-x-1/2 bg-white min-w-[240px] rounded-[18px] shadow-[0_20px_40px_-12px_rgba(124,58,237,0.15)] py-2 z-50 backdrop-blur-md bg-white/95 border border-[#e8e0ff]">
+                  <div className="dropdown-enter absolute top-[140%] left-1/2 transform -translate-x-1/2 bg-white min-w-[260px] rounded-[18px] shadow-[0_20px_40px_-12px_rgba(124,58,237,0.15)] py-2 z-50 backdrop-blur-md bg-white/95 border border-[#e8e0ff]">
                     {cabangData.map((cabang, index) => (
                       <React.Fragment key={cabang.name}>
                         {index > 0 && <div className="dropdown-divider"></div>}
