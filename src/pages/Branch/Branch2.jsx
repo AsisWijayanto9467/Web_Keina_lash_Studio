@@ -48,37 +48,27 @@ export default function Branch2() {
     {
       name: "Hair Treatment",
       icon: faScissors,
-      services: ["Cuci Blow", "Haircut", "Curly", "Hair Up Styling", "Laminating", "Highlight/Bleaching", "Keratin"]
+      services: ["Cuci Kering", "Catok Saja", "Cuci Catok", "Smoting", "Colloring", "Hair Mask", "+ Vitamin Serum", "+ Hairtonik"]
     },
     {
-      name: "Face Treatment",
-      icon: faStar,
-      services: ["Facial", "Totok Aura"]
+      name: "Eyelash Extension",
+      icon: faEye,
+      services: ["Korean Natural", "Natural", "Medium", "Volume", "Dobel Volume", "Natural Anime", "Medium Anime", "Volume Anime", "Natural Cat Eye", "Medium Cat Eye", "Volume Cat Eye", "Bulu Y Lash", "Bulu W Lash", "3D Lash", "5D Lash", "Remove"]
     },
     {
-      name: "Body Treatment",
-      icon: faSpa,
-      services: ["Ratus Angel", "Body Bleaching", "Breast Treatment"]
-    },
-    {
-      name: "Hair Care",
-      icon: faWater,
-      services: ["Sanggul", "Hair Mask", "Creambath", "Hair Spa", "Rebonding", "Smoothing"]
-    },
-    {
-      name: "Perm & Coloring",
-      icon: faFire,
-      services: ["Kperm", "Cold Perm", "Hair Coloring", "After Coloring"]
-    },
-    {
-      name: "Special Treatment",
-      icon: faGem,
-      services: ["BondKind Treatment", "Anti Dandruff", "Foot Stone", "Waxing"]
-    },
-    {
-      name: "Nail & Beauty",
+      name: "Nail Treatment",
       icon: faHandSparkles,
-      services: ["Manicure & Pedicure", "Eyelash Extension", "Make Up"]
+      services: ["Nail Gel Polos", "Nail Polos Mix Gliter", "Nail Full Cat Eye", "Nail Desain", "Nail Kaki Polos", "Nail Kaki Mix Gliter", "Nail Kaki Desain", "Fake Nail", "Remove"]
+    },
+    {
+      name: "Waxing Treatment",
+      icon: faWind,
+      services: ["Waxing Ketiak", "Waxing Tangan", "Waxing Kaki", "Waxing Brazilla", "Waxing Full Body"]
+    },
+    {
+      name: "Dental Treatment",
+      icon: faStar,
+      services: ["Behel Fashion", "Cekup Behel Fashion", "Behel Orto Perawatan", "Cekup Behel Orto", "Veneer Natural White", "Gigi Kelinci", "Gigi Gingsul", "Tambal Gigi", "Diamond Gigi"]
     }
   ];
 
